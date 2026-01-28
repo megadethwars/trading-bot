@@ -155,6 +155,35 @@
                 </div>
             </div>
         </div>
+
+        <!-- ML Predictions Modal -->
+        <div class="modal fade" id="mlModal" tabindex="-1">
+            <div class="modal-dialog modal-lg">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title">
+                            <i class="fas fa-robot me-2"></i>
+                            Predicciones ML: <span id="mlModalSymbol"></span>
+                        </h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                    </div>
+                    <div class="modal-body" id="mlContent">
+                        <div class="text-center py-4">
+                            <div class="spinner-border text-primary" role="status">
+                                <span class="visually-hidden">Procesando IA...</span>
+                            </div>
+                            <p class="mt-2">Ejecutando predicciones con Machine Learning...</p>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+                        <button type="button" class="btn btn-warning" id="mlTrainBtn" onclick="dashboard.trainMLModel()">
+                            <i class="fas fa-graduation-cap me-2"></i>Entrenar Modelo
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
     </div>
 
     <!-- Toast Container -->

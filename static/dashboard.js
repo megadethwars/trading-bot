@@ -3,7 +3,7 @@
 class TradingDashboard {
     constructor() {
         this.autoRefreshInterval = null;
-        this.refreshIntervalMs = 30000; // 30 segundos
+        this.refreshIntervalMs = 60000; // 1 minuto
         this.lastUpdateTime = null;
         
         this.initializeEventListeners();
@@ -48,7 +48,7 @@ class TradingDashboard {
             const data = await response.json();
             
             if (data.status === 'success') {
-                this.displayPortfolioSummary(data.resumen);
+                this.displayPortfolioSummary(data);
             } else {
                 throw new Error(data.message);
             }
@@ -75,16 +75,17 @@ class TradingDashboard {
         }
     }
 
-    displayPortfolioSummary(resumen) {
-        document.getElementById('totalSymbols').textContent = resumen.total_symbols;
-        document.getElementById('totalRecords').textContent = resumen.total_records.toLocaleString();
-        document.getElementById('recentRecs').textContent = resumen.recent_recommendations;
+    displayPortfolioSummary(data) {
+        document.getElementById('totalSymbols').textContent = data.total_symbols;
+        document.getElementById('totalRecords').textContent = data.total_records.toLocaleString();
+        document.getElementById('recentRecs').textContent = data.recent_recommendations;
+        document.getElementById('activeAlerts').textContent = data.active_alerts;
         
         // Mostrar distribución de recomendaciones
         const badgesContainer = document.getElementById('recommendationBadges');
         badgesContainer.innerHTML = '';
         
-        for (const [rec, count] of Object.entries(resumen.distribution)) {
+        for (const [rec, count] of Object.entries(data.distribucion_recomendaciones)) {
             const badge = document.createElement('span');
             badge.className = `rec-badge ${rec}`;
             badge.textContent = `${rec}: ${count}`;
@@ -117,46 +118,42 @@ class TradingDashboard {
             'info': 'fas fa-info-circle'
         };
 
-        const conditions = alert.conditions.map(condition => 
-            `<span class="badge bg-secondary">${condition}</span>`
-        ).join('');
+        const formatDate = (dateString) => {
+            const date = new Date(dateString);
+            return date.toLocaleTimeString('es-ES', { 
+                hour: '2-digit', 
+                minute: '2-digit',
+                second: '2-digit'
+            });
+        };
 
         return `
-            <div class="alert-card card priority-${alert.priority} fade-in" data-symbol="${alert.symbol}" data-priority="${alert.priority}" data-recommendation="${alert.recommendation}">
+            <div class="alert-card card priority-${alert.nivel} fade-in" data-symbol="${alert.ticker}" data-priority="${alert.nivel}" data-type="${alert.tipo}">
                 <div class="card-body">
                     <div class="row align-items-center">
-                        <div class="col-md-2">
+                        <div class="col-md-3">
                             <div class="d-flex align-items-center">
-                                <i class="${priorityIcon[alert.priority]} text-${alert.priority} me-2"></i>
-                                <span class="alert-symbol">${alert.symbol}</span>
+                                <i class="${priorityIcon[alert.nivel]} text-${alert.nivel} me-2"></i>
+                                <div>
+                                    <div class="alert-symbol">${alert.ticker}</div>
+                                    <small class="text-muted">${alert.nombre} (${alert.pais})</small>
+                                </div>
                             </div>
-                            <small class="text-muted">${alert.timestamp}</small>
                         </div>
                         <div class="col-md-2">
-                            <div class="alert-price text-${alert.priority}">$${alert.price}</div>
-                            <small class="text-muted">Precio actual</small>
+                            <div class="alert-tipo">
+                                <span class="badge bg-${alert.nivel === 'danger' ? 'danger' : alert.nivel === 'warning' ? 'warning' : 'success'}">${alert.tipo}</span>
+                            </div>
                         </div>
                         <div class="col-md-2">
-                            <div class="alert-rsi">RSI: ${alert.rsi}</div>
-                            <small class="text-muted">SMA20: $${alert.sma20}</small>
-                        </div>
-                        <div class="col-md-2">
-                            <span class="rec-badge ${alert.recommendation}">${alert.recommendation}</span>
+                            <div class="alert-valor">${alert.valor}</div>
+                            <small class="text-muted">Indicador</small>
                         </div>
                         <div class="col-md-3">
-                            <div class="alert-conditions">
-                                ${conditions}
-                            </div>
+                            <div class="alert-mensaje">${alert.mensaje}</div>
                         </div>
-                        <div class="col-md-1">
-                            <button class="btn btn-analyze btn-sm" onclick="dashboard.showAnalysisModal('${alert.symbol}')">
-                                <i class="fas fa-chart-bar"></i>
-                            </button>
-                        </div>
-                    </div>
-                    <div class="row mt-2">
-                        <div class="col-12">
-                            <small class="text-muted"><strong>Razón:</strong> ${alert.reason}</small>
+                        <div class="col-md-2">
+                            <small class="text-muted">${formatDate(alert.fecha)}</small>
                         </div>
                     </div>
                 </div>
@@ -170,24 +167,208 @@ class TradingDashboard {
 
     applyFilters() {
         const priorityFilter = document.getElementById('filterPriority').value;
-        const recFilter = document.getElementById('filterRecommendation').value;
+        const typeFilter = document.getElementById('filterRecommendation').value; // Mantener ID pero usar para tipo
         const symbolFilter = document.getElementById('filterSymbol').value.toUpperCase();
         
         const cards = document.querySelectorAll('.alert-card');
         
         cards.forEach(card => {
             const priority = card.dataset.priority;
-            const recommendation = card.dataset.recommendation;
+            const alertType = card.dataset.type;
             const symbol = card.dataset.symbol;
             
             let show = true;
             
             if (priorityFilter !== 'all' && priority !== priorityFilter) show = false;
-            if (recFilter !== 'all' && recommendation !== recFilter) show = false;
+            if (typeFilter !== 'all' && alertType !== typeFilter) show = false;
             if (symbolFilter && !symbol.includes(symbolFilter)) show = false;
             
             card.style.display = show ? 'block' : 'none';
         });
+    }
+
+    async showMLPrediction(symbol) {
+        const modal = new bootstrap.Modal(document.getElementById('mlModal'));
+        document.getElementById('mlModalSymbol').textContent = symbol;
+        document.getElementById('mlContent').innerHTML = `
+            <div class="text-center py-4">
+                <div class="spinner-border text-primary" role="status">
+                    <span class="visually-hidden">Procesando IA...</span>
+                </div>
+                <p class="mt-2">Ejecutando predicciones ML para ${symbol}...</p>
+            </div>
+        `;
+        
+        modal.show();
+        
+        try {
+            const response = await fetch(`/api/ml/predict/${symbol}`);
+            const data = await response.json();
+            
+            if (data.status === 'success') {
+                this.displayMLPredictions(data.predictions, symbol);
+            } else {
+                throw new Error(data.message);
+            }
+        } catch (error) {
+            document.getElementById('mlContent').innerHTML = `
+                <div class="alert alert-warning">
+                    <h6><i class="fas fa-exclamation-triangle me-2"></i>Modelo ML no disponible</h6>
+                    <p>${error.message}</p>
+                    <p class="mb-0">El modelo necesita ser entrenado primero. Usa el botón "Entrenar Modelo" para crearlo.</p>
+                </div>
+            `;
+        }
+    }
+
+    displayMLPredictions(predictions, symbol) {
+        let html = '<div class="row">';
+        
+        // Predicción de Precio
+        if (predictions.price) {
+            const price = predictions.price;
+            const changeClass = price.price_change_pct >= 0 ? 'text-success' : 'text-danger';
+            const changeIcon = price.price_change_pct >= 0 ? 'fa-arrow-up' : 'fa-arrow-down';
+            
+            html += `
+                <div class="col-md-6">
+                    <div class="card">
+                        <div class="card-header bg-primary text-white">
+                            <h6 class="mb-0"><i class="fas fa-chart-line me-2"></i>Predicción de Precio</h6>
+                        </div>
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-6">
+                                    <small class="text-muted">Precio Actual</small>
+                                    <h5 class="mb-0">$${price.current_price.toFixed(2)}</h5>
+                                </div>
+                                <div class="col-6">
+                                    <small class="text-muted">Precio Predicho</small>
+                                    <h5 class="mb-0 ${changeClass}">$${price.predicted_price.toFixed(2)}</h5>
+                                </div>
+                            </div>
+                            <hr>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span>Cambio Esperado:</span>
+                                <span class="${changeClass}">
+                                    <i class="fas ${changeIcon} me-1"></i>
+                                    ${Math.abs(price.price_change_pct).toFixed(2)}%
+                                </span>
+                            </div>
+                            <div class="d-flex justify-content-between align-items-center mt-2">
+                                <span>Confianza:</span>
+                                <span class="badge bg-info">${price.confidence}</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        } else {
+            html += `
+                <div class="col-md-6">
+                    <div class="alert alert-warning">
+                        <h6>Predicción de Precio</h6>
+                        <p class="mb-0">Modelo no disponible</p>
+                    </div>
+                </div>
+            `;
+        }
+        
+        // Predicción de Señal
+        if (predictions.signal) {
+            const signal = predictions.signal;
+            let signalClass = 'secondary';
+            let signalIcon = 'fa-minus';
+            
+            if (signal.signal === 'BUY') {
+                signalClass = 'success';
+                signalIcon = 'fa-arrow-up';
+            } else if (signal.signal === 'SELL') {
+                signalClass = 'danger';
+                signalIcon = 'fa-arrow-down';
+            }
+            
+            const confidenceClass = signal.confidence === 'Alta' ? 'success' : 
+                                   signal.confidence === 'Media' ? 'warning' : 'secondary';
+            
+            html += `
+                <div class="col-md-6">
+                    <div class="card">
+                        <div class="card-header bg-${signalClass} text-white">
+                            <h6 class="mb-0"><i class="fas fa-robot me-2"></i>Señal de Trading</h6>
+                        </div>
+                        <div class="card-body text-center">
+                            <div class="mb-3">
+                                <i class="fas ${signalIcon} fa-3x text-${signalClass}"></i>
+                            </div>
+                            <h3 class="text-${signalClass} mb-2">${signal.signal}</h3>
+                            <div class="mb-3">
+                                <span class="badge bg-${confidenceClass}">Confianza: ${signal.confidence}</span>
+                            </div>
+                            <div class="small">
+                                <div>Probabilidad: ${(signal.probability * 100).toFixed(1)}%</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        } else {
+            html += `
+                <div class="col-md-6">
+                    <div class="alert alert-warning">
+                        <h6>Señal de Trading</h6>
+                        <p class="mb-0">Modelo no disponible</p>
+                    </div>
+                </div>
+            `;
+        }
+        
+        html += '</div>';
+        
+        // Información adicional
+        html += `
+            <div class="row mt-3">
+                <div class="col-12">
+                    <div class="alert alert-info">
+                        <h6><i class="fas fa-info-circle me-2"></i>Sobre las Predicciones ML</h6>
+                        <ul class="mb-0 small">
+                            <li><strong>Predicción de Precio:</strong> Usa Random Forest con 20+ indicadores técnicos</li>
+                            <li><strong>Señal de Trading:</strong> Clasificación basada en patrones históricos</li>
+                            <li><strong>Confianza:</strong> Alta (>60%), Media (40-60%), Baja (<40%)</li>
+                            <li><strong>Advertencia:</strong> Las predicciones son probabilísticas, no garantías</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        `;
+        
+        document.getElementById('mlContent').innerHTML = html;
+    }
+
+    async trainMLModel() {
+        const symbol = document.getElementById('mlModalSymbol').textContent;
+        const trainBtn = document.getElementById('mlTrainBtn');
+        
+        // Deshabilitar botón
+        trainBtn.disabled = true;
+        trainBtn.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>Entrenando...';
+        
+        try {
+            const response = await fetch(`/api/ml/train/${symbol}`);
+            const data = await response.json();
+            
+            if (data.status === 'success') {
+                this.showToast('Éxito', `Entrenamiento ML iniciado para ${symbol}`, 'success');
+            } else {
+                throw new Error(data.message);
+            }
+        } catch (error) {
+            this.showToast('Error', 'Error iniciando entrenamiento: ' + error.message, 'danger');
+        } finally {
+            // Rehabilitar botón
+            trainBtn.disabled = false;
+            trainBtn.innerHTML = '<i class="fas fa-graduation-cap me-2"></i>Entrenar Modelo';
+        }
     }
 
     async showAnalysisModal(symbol) {
@@ -334,7 +515,7 @@ class TradingDashboard {
             this.loadInitialData();
         }, this.refreshIntervalMs);
         
-        console.log('Auto-refresh iniciado (cada 30 segundos)');
+        console.log('Auto-refresh iniciado (cada 1 minuto)');
     }
 
     stopAutoRefresh() {
