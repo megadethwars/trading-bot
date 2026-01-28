@@ -1,9 +1,11 @@
 from sentimiento import analizar_sentimiento_noticias
+from database import TradingDatabase
 import matplotlib.pyplot as plt
 import yfinance as yf
 import pandas as pd
-from typing import List, Dict
+from typing import List, Dict, Optional
 from acciones import ACCIONES_IPC_IBEX
+from datetime import datetime
 
 class Accion:
     def toString(self):
@@ -77,19 +79,44 @@ class Accion:
             return 7,"Venta"
         else:
             return 3,"Neutral"
-    def __init__(self, ticker: str, nombre: str, pais: str):
+    def __init__(self, ticker: str, nombre: str, pais: str, db: Optional[TradingDatabase] = None):
         self.ticker = ticker
         self.nombre = nombre
         self.pais = pais
         self.datos = None  # DataFrame con precios históricos
+        self.db = db or TradingDatabase()
+        
+        # Registrar la acción en la base de datos
+        self.db.register_stock(ticker, nombre, pais)
 
 
     
 
-    def descargar_datos(self, periodo: str = '1y', intervalo: str = '1d'):
-        self.datos = yf.download(self.ticker, period=periodo, interval=intervalo)
-        if self.datos is not None and not self.datos.empty:
+    def descargar_datos(self, periodo: str = '1y', intervalo: str = '1d', force_download: bool = False):
+        """Descarga datos con cache inteligente usando SQLite"""
+        
+        # Verificar si necesitamos actualizar los datos
+        if not force_download and not self.db.data_needs_update(self.ticker):
+            print(f"📱 Usando datos en cache para {self.ticker}")
+            self.datos = self.db.get_latest_data(self.ticker)
+            return
+        
+        print(f"🌐 Descargando datos nuevos para {self.ticker}...")
+        datos_nuevos = yf.download(self.ticker, period=periodo, interval=intervalo)
+        
+        if datos_nuevos is not None and not datos_nuevos.empty:
+            self.datos = datos_nuevos
             self.calcular_indicadores()
+            
+            # Guardar en base de datos
+            self.db.save_price_data(self.ticker, self.datos)
+            self.db.save_technical_indicators(self.ticker, self.datos)
+            
+            print(f"💾 Datos guardados en base de datos para {self.ticker}")
+        else:
+            print(f"⚠️ No se pudieron descargar datos para {self.ticker}")
+            # Intentar obtener datos de la base de datos como respaldo
+            self.datos = self.db.get_latest_data(self.ticker)
 
     def calcular_indicadores(self):
         # Media móvil simple de 20 y 50 días
@@ -107,37 +134,78 @@ class Accion:
         self.datos['Bollinger_Upper'] = sma + (std * 2)
         self.datos['Bollinger_Lower'] = sma - (std * 2)
 
-# Ejemplo de lista de acciones
-ACCIONES = [Accion(ticker, nombre, pais) for ticker, nombre, pais in ACCIONES_IPC_IBEX]
+def main():
+    """Función principal del trading bot"""
+    # Inicializar base de datos
+    db = TradingDatabase()
+    print(f"📊 Base de datos inicializada: {db.db_path}")
+    print(f"📈 Estadísticas de BD: {db.get_stats()}")
 
-# Descarga de datos de ejemplo
-for accion in ACCIONES:
-    print("\n\n\n")
-    print("==============================")
-    print(accion.toString())
-    accion.descargar_datos(periodo='1y', intervalo='1d')
-    print(f"Datos recientes de {accion.nombre} ({accion.pais}):")
-    datos_limpios = accion.datos
-    if datos_limpios is not None and not datos_limpios.empty:
-        datos_limpios = datos_limpios.dropna()
+    # Ejemplo de lista de acciones con base de datos compartida
+    ACCIONES = [Accion(ticker, nombre, pais, db) for ticker, nombre, pais in ACCIONES_IPC_IBEX]
 
-        if (accion.recomendar(datos_limpios)[0] ==4 or accion.recomendar(datos_limpios)[0] ==6):
-            print(f"\033[92mRecomendación: {accion.recomendar(datos_limpios)[1]}\033[0m\n")
-        elif (accion.recomendar(datos_limpios)[0] ==5 or accion.recomendar(datos_limpios)[0] ==7):
-            print(f"\033[91mRecomendación: {accion.recomendar(datos_limpios)[1]}\033[0m\n")
+    # Descarga de datos de ejemplo
+    for accion in ACCIONES:
+        print("\n\n\n")
+        print("==============================")
+        print(accion.toString())
+        accion.descargar_datos(periodo='1y', intervalo='1d')
+        print(f"Datos recientes de {accion.nombre} ({accion.pais}):")
+        datos_limpios = accion.datos
+        if datos_limpios is not None and not datos_limpios.empty:
+            datos_limpios = datos_limpios.dropna()
+
+            if (accion.recomendar(datos_limpios)[0] ==4 or accion.recomendar(datos_limpios)[0] ==6):
+                print(f"\033[92mRecomendación: {accion.recomendar(datos_limpios)[1]}\033[0m\n")
+            elif (accion.recomendar(datos_limpios)[0] ==5 or accion.recomendar(datos_limpios)[0] ==7):
+                print(f"\033[91mRecomendación: {accion.recomendar(datos_limpios)[1]}\033[0m\n")
+            else:
+                print(f"Recomendación: {accion.recomendar(datos_limpios)[1]}\n")
+
+            if (accion.tendencia(datos_limpios)[0] ==3):
+                print(f"\033[92mTendencia: {accion.tendencia(datos_limpios)[1]}\033[0m")
+            elif (accion.tendencia(datos_limpios)[0] ==4):
+                print(f"\033[91mTendencia: {accion.tendencia(datos_limpios)[1]}\033[0m")
+            else:
+                print(f"Tendencia: {accion.tendencia(datos_limpios)[1]}")
+            
+            # Análisis de sentimientos
+            sentimiento = analizar_sentimiento_noticias(accion.ticker, accion.nombre)
+            
+            # Guardar recomendación en base de datos
+            rec_code, rec_text = accion.recomendar(datos_limpios)
+            trend_code, trend_text = accion.tendencia(datos_limpios)
+            
+            # Obtener valores seguros para RSI y Close price
+            try:
+                rsi_val = float(datos_limpios.iloc[-1]['RSI'].iloc[0]) if 'RSI' in datos_limpios.columns and len(datos_limpios) > 0 else None
+                close_val = float(datos_limpios.iloc[-1]['Close'].iloc[0]) if 'Close' in datos_limpios.columns and len(datos_limpios) > 0 else None
+            except (IndexError, KeyError, AttributeError):
+                try:
+                    # Fallback para Series directas
+                    rsi_val = float(datos_limpios.iloc[-1]['RSI']) if 'RSI' in datos_limpios.columns and len(datos_limpios) > 0 else None
+                    close_val = float(datos_limpios.iloc[-1]['Close']) if 'Close' in datos_limpios.columns and len(datos_limpios) > 0 else None
+                except:
+                    rsi_val = None
+                    close_val = None
+            
+            accion.db.save_recommendation(accion.ticker, {
+                'rec_code': rec_code,
+                'rec_text': rec_text, 
+                'trend_code': trend_code,
+                'trend_text': trend_text,
+                'rsi': rsi_val,
+                'close_price': close_val
+            })
+            
+            # Guardar análisis de sentimientos  
+            accion.db.save_sentiment(accion.ticker, sentimiento)
+            
+            print(f"Sentimiento noticias: {sentimiento}")
+            #accion.graficar(datos_limpios)
         else:
-            print(f"Recomendación: {accion.recomendar(datos_limpios)[1]}\n")
+            print("No hay datos descargados para mostrar.")
 
-        if (accion.tendencia(datos_limpios)[0] ==3):
-            print(f"\033[92mTendencia: {accion.tendencia(datos_limpios)[1]}\033[0m")
-        elif (accion.tendencia(datos_limpios)[0] ==4):
-            print(f"\033[91mTendencia: {accion.tendencia(datos_limpios)[1]}\033[0m")
-        else:
-            print(f"Tendencia: {accion.tendencia(datos_limpios)[1]}")
-        sentimiento = analizar_sentimiento_noticias(accion.ticker, accion.nombre)
-        print(f"Sentimiento noticias: {sentimiento}")
-        #accion.graficar(datos_limpios)
-    else:
-        print("No hay datos descargados para mostrar.")
-        print(f"Recomendación: {accion.recomendar(datos_limpios)}\n")
+if __name__ == "__main__":
+    main()
 
