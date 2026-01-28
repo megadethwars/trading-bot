@@ -33,30 +33,30 @@ class Accion:
         plt.show()
     def tendencia(self, datosLimpios, ventana: int = 30):
         if datosLimpios is None or datosLimpios.empty:
-            return "Sin datos"
+            return 1,"Sin datos"
         if 'SMA20' not in datosLimpios.columns or 'RSI' not in datosLimpios.columns:
-            return "Datos insuficientes"
+            return 2,"Datos insuficientes"
         # Calcular pendiente de la SMA20 en la ventana
         sma = datosLimpios['SMA20'].tail(ventana)
         rsi = datosLimpios['RSI'].tail(ventana)
         if sma.isnull().any() or rsi.isnull().any():
-            return "Datos insuficientes"
+            return 2,"Datos insuficientes"
         pendiente = sma.iloc[-1] - sma.iloc[0]
         rsi_prom = rsi.mean()
         if pendiente > 0 and rsi_prom > 50:
-            return "Tendencia alcista"
-        elif pendiente < 0 and rsi_prom < 50:
-            return "Tendencia bajista"
+            return 3,"Tendencia alcista"
+        elif pendiente < 0 and rsi_prom < 30:
+            return 4,"Tendencia bajista"
         else:
-            return "Tendencia lateral"
+            return 5,"Tendencia lateral"
     def recomendar(self, datosLimpios):
         # Usar el último valor disponible limpio
         if datosLimpios is None or datosLimpios.empty:
-            return "Sin datos"
+            return 1,"Sin datos"
         columnas_necesarias = ['RSI', 'Close', 'Bollinger_Upper', 'Bollinger_Lower']
         for col in columnas_necesarias:
             if col not in datosLimpios.columns:
-                return "Datos insuficientes"
+                return 2,"Datos insuficientes"
         ultimo = datosLimpios.iloc[-1]
         def to_float(val):
             if isinstance(val, pd.Series):
@@ -68,15 +68,15 @@ class Accion:
         boll_lower = to_float(ultimo['Bollinger_Lower'])
         # Lógica simple de recomendación
         if rsi > 70 or close >= boll_upper:
-            return "Sobrecompra"
+            return 4,"Sobrecompra"
         elif rsi < 30 or close <= boll_lower:
-            return "Sobreventa"
+            return 5,"Sobreventa"
         elif 30 <= rsi <= 40:
-            return "Compra"
+            return 6,"Compra"
         elif 60 <= rsi <= 70:
-            return "Venta"
+            return 7,"Venta"
         else:
-            return "Neutral"
+            return 3,"Neutral"
     def __init__(self, ticker: str, nombre: str, pais: str):
         self.ticker = ticker
         self.nombre = nombre
@@ -120,8 +120,20 @@ for accion in ACCIONES:
     datos_limpios = accion.datos
     if datos_limpios is not None and not datos_limpios.empty:
         datos_limpios = datos_limpios.dropna()
-        print(f"Recomendación: {accion.recomendar(datos_limpios)}\n")
-        print(f"Tendencia: {accion.tendencia(datos_limpios)}")
+
+        if (accion.recomendar(datos_limpios)[0] ==4 or accion.recomendar(datos_limpios)[0] ==6):
+            print(f"\033[92mRecomendación: {accion.recomendar(datos_limpios)[1]}\033[0m\n")
+        elif (accion.recomendar(datos_limpios)[0] ==5 or accion.recomendar(datos_limpios)[0] ==7):
+            print(f"\033[91mRecomendación: {accion.recomendar(datos_limpios)[1]}\033[0m\n")
+        else:
+            print(f"Recomendación: {accion.recomendar(datos_limpios)[1]}\n")
+
+        if (accion.tendencia(datos_limpios)[0] ==3):
+            print(f"\033[92mTendencia: {accion.tendencia(datos_limpios)[1]}\033[0m")
+        elif (accion.tendencia(datos_limpios)[0] ==4):
+            print(f"\033[91mTendencia: {accion.tendencia(datos_limpios)[1]}\033[0m")
+        else:
+            print(f"Tendencia: {accion.tendencia(datos_limpios)[1]}")
         sentimiento = analizar_sentimiento_noticias(accion.ticker, accion.nombre)
         print(f"Sentimiento noticias: {sentimiento}")
         #accion.graficar(datos_limpios)
