@@ -1,0 +1,1099 @@
+{
+  "timestamp": "2026-01-27T23:48:16.669679",
+  "total_symbols": 51,
+  "successful_price_models": 44,
+  "successful_signal_models": 44,
+  "failed_symbols": [
+    "AMXL.MX",
+    "MEXCHEM.MX",
+    "AENA.MC",
+    "GRF.MC",
+    "ARC.MC",
+    "ENAG.MC",
+    "SGRE.MC"
+  ],
+  "results": {
+    "ALFAA.MX": {
+      "price_model": {
+        "success": true,
+        "train_mse": 0.06965961248785524,
+        "test_mse": 0.13807896596514438,
+        "train_samples": 200,
+        "test_samples": 51,
+        "features": 25
+      },
+      "signal_model": {
+        "success": true,
+        "train_accuracy": 1.0,
+        "test_accuracy": 0.7254901960784313,
+        "train_samples": 200,
+        "test_samples": 51,
+        "features": 25,
+        "class_distribution": {
+          "-1": 25,
+          "0": 189,
+          "1": 37
+        }
+      }
+    },
+    "AMXL.MX": {
+      "price_model": {
+        "success": false,
+        "error": "No hay datos suficientes"
+      },
+      "signal_model": {
+        "success": false,
+        "error": "No hay datos suficientes"
+      }
+    },
+    "BIMBOA.MX": {
+      "price_model": {
+        "success": true,
+        "train_mse": 0.7998175063387039,
+        "test_mse": 3.6898448631924454,
+        "train_samples": 202,
+        "test_samples": 51,
+        "features": 25
+      },
+      "signal_model": {
+        "success": true,
+        "train_accuracy": 1.0,
+        "test_accuracy": 0.803921568627451,
+        "train_samples": 202,
+        "test_samples": 51,
+        "features": 25,
+        "class_distribution": {
+          "-1": 23,
+          "0": 202,
+          "1": 28
+        }
+      }
+    },
+    "CEMEXCPO.MX": {
+      "price_model": {
+        "success": true,
+        "train_mse": 0.28892428260824415,
+        "test_mse": 2.443197821751111,
+        "train_samples": 202,
+        "test_samples": 51,
+        "features": 25
+      },
+      "signal_model": {
+        "success": true,
+        "train_accuracy": 1.0,
+        "test_accuracy": 0.7647058823529411,
+        "train_samples": 202,
+        "test_samples": 51,
+        "features": 25,
+        "class_distribution": {
+          "-1": 23,
+          "0": 193,
+          "1": 37
+        }
+      }
+    },
+    "FEMSAUBD.MX": {
+      "price_model": {
+        "success": true,
+        "train_mse": 5.863511719858724,
+        "test_mse": 38.197875828457725,
+        "train_samples": 202,
+        "test_samples": 51,
+        "features": 25
+      },
+      "signal_model": {
+        "success": true,
+        "train_accuracy": 1.0,
+        "test_accuracy": 0.8235294117647058,
+        "train_samples": 202,
+        "test_samples": 51,
+        "features": 25,
+        "class_distribution": {
+          "-1": 12,
+          "0": 219,
+          "1": 22
+        }
+      }
+    },
+    "GFINBURO.MX": {
+      "price_model": {
+        "success": true,
+        "train_mse": 0.5074170702216872,
+        "test_mse": 2.090437846889537,
+        "train_samples": 202,
+        "test_samples": 51,
+        "features": 25
+      },
+      "signal_model": {
+        "success": true,
+        "train_accuracy": 1.0,
+        "test_accuracy": 0.7058823529411765,
+        "train_samples": 202,
+        "test_samples": 51,
+        "features": 25,
+        "class_distribution": {
+          "-1": 29,
+          "0": 190,
+          "1": 34
+        }
+      }
+    },
+    "GMEXICOB.MX": {
+      "price_model": {
+        "success": true,
+        "train_mse": 31.885365399857378,
+        "test_mse": 178.51097117926528,
+        "train_samples": 202,
+        "test_samples": 51,
+        "features": 25
+      },
+      "signal_model": {
+        "success": true,
+        "train_accuracy": 1.0,
+        "test_accuracy": 0.7450980392156863,
+        "train_samples": 202,
+        "test_samples": 51,
+        "features": 25,
+        "class_distribution": {
+          "-1": 22,
+          "0": 188,
+          "1": 43
+        }
+      }
+    },
+    "GRUMAB.MX": {
+      "price_model": {
+        "success": true,
+        "train_mse": 22.69617528766577,
+        "test_mse": 104.20297023415529,
+        "train_samples": 202,
+        "test_samples": 51,
+        "features": 25
+      },
+      "signal_model": {
+        "success": true,
+        "train_accuracy": 1.0,
+        "test_accuracy": 0.8823529411764706,
+        "train_samples": 202,
+        "test_samples": 51,
+        "features": 25,
+        "class_distribution": {
+          "-1": 14,
+          "0": 226,
+          "1": 13
+        }
+      }
+    },
+    "KOFUBL.MX": {
+      "price_model": {
+        "success": true,
+        "train_mse": 5.812992683526502,
+        "test_mse": 36.4325422101072,
+        "train_samples": 202,
+        "test_samples": 51,
+        "features": 25
+      },
+      "signal_model": {
+        "success": true,
+        "train_accuracy": 1.0,
+        "test_accuracy": 0.8235294117647058,
+        "train_samples": 202,
+        "test_samples": 51,
+        "features": 25,
+        "class_distribution": {
+          "-1": 15,
+          "0": 210,
+          "1": 28
+        }
+      }
+    },
+    "LABB.MX": {
+      "price_model": {
+        "success": true,
+        "train_mse": 0.27124465610981624,
+        "test_mse": 3.0134987651554126,
+        "train_samples": 202,
+        "test_samples": 51,
+        "features": 25
+      },
+      "signal_model": {
+        "success": true,
+        "train_accuracy": 1.0,
+        "test_accuracy": 0.7058823529411765,
+        "train_samples": 202,
+        "test_samples": 51,
+        "features": 25,
+        "class_distribution": {
+          "-1": 39,
+          "0": 184,
+          "1": 30
+        }
+      }
+    },
+    "MEXCHEM.MX": {
+      "price_model": {
+        "success": false,
+        "error": "No hay datos suficientes"
+      },
+      "signal_model": {
+        "success": false,
+        "error": "No hay datos suficientes"
+      }
+    },
+    "PE&OLES.MX": {
+      "price_model": {
+        "success": true,
+        "train_mse": 1551.482759112348,
+        "test_mse": 7712.080558065254,
+        "train_samples": 202,
+        "test_samples": 51,
+        "features": 25
+      },
+      "signal_model": {
+        "success": true,
+        "train_accuracy": 0.995049504950495,
+        "test_accuracy": 0.43137254901960786,
+        "train_samples": 202,
+        "test_samples": 51,
+        "features": 25,
+        "class_distribution": {
+          "-1": 40,
+          "0": 137,
+          "1": 76
+        }
+      }
+    },
+    "TLEVISACPO.MX": {
+      "price_model": {
+        "success": true,
+        "train_mse": 0.13496182880870852,
+        "test_mse": 0.7654483502757123,
+        "train_samples": 202,
+        "test_samples": 51,
+        "features": 25
+      },
+      "signal_model": {
+        "success": true,
+        "train_accuracy": 1.0,
+        "test_accuracy": 0.5294117647058824,
+        "train_samples": 202,
+        "test_samples": 51,
+        "features": 25,
+        "class_distribution": {
+          "-1": 50,
+          "0": 147,
+          "1": 56
+        }
+      }
+    },
+    "WALMEX.MX": {
+      "price_model": {
+        "success": true,
+        "train_mse": 0.5766051700233933,
+        "test_mse": 1.626720560206054,
+        "train_samples": 202,
+        "test_samples": 51,
+        "features": 25
+      },
+      "signal_model": {
+        "success": true,
+        "train_accuracy": 1.0,
+        "test_accuracy": 0.7843137254901961,
+        "train_samples": 202,
+        "test_samples": 51,
+        "features": 25,
+        "class_distribution": {
+          "-1": 26,
+          "0": 204,
+          "1": 23
+        }
+      }
+    },
+    "GCARSOA1.MX": {
+      "price_model": {
+        "success": true,
+        "train_mse": 2.60082621404532,
+        "test_mse": 14.925144109066823,
+        "train_samples": 202,
+        "test_samples": 51,
+        "features": 25
+      },
+      "signal_model": {
+        "success": true,
+        "train_accuracy": 1.0,
+        "test_accuracy": 0.5490196078431373,
+        "train_samples": 202,
+        "test_samples": 51,
+        "features": 25,
+        "class_distribution": {
+          "-1": 46,
+          "0": 156,
+          "1": 51
+        }
+      }
+    },
+    "GENTERA.MX": {
+      "price_model": {
+        "success": true,
+        "train_mse": 1.9583591812166934,
+        "test_mse": 9.979556895312172,
+        "train_samples": 202,
+        "test_samples": 51,
+        "features": 25
+      },
+      "signal_model": {
+        "success": true,
+        "train_accuracy": 1.0,
+        "test_accuracy": 0.6274509803921569,
+        "train_samples": 202,
+        "test_samples": 51,
+        "features": 25,
+        "class_distribution": {
+          "-1": 39,
+          "0": 161,
+          "1": 53
+        }
+      }
+    },
+    "CUERVO.MX": {
+      "price_model": {
+        "success": true,
+        "train_mse": 0.13240896871215355,
+        "test_mse": 0.5772072317151902,
+        "train_samples": 202,
+        "test_samples": 51,
+        "features": 25
+      },
+      "signal_model": {
+        "success": true,
+        "train_accuracy": 0.995049504950495,
+        "test_accuracy": 0.6862745098039216,
+        "train_samples": 202,
+        "test_samples": 51,
+        "features": 25,
+        "class_distribution": {
+          "-1": 46,
+          "0": 170,
+          "1": 37
+        }
+      }
+    },
+    "BOLSAA.MX": {
+      "price_model": {
+        "success": true,
+        "train_mse": 0.5367262938332313,
+        "test_mse": 2.3017013001822244,
+        "train_samples": 202,
+        "test_samples": 51,
+        "features": 25
+      },
+      "signal_model": {
+        "success": true,
+        "train_accuracy": 1.0,
+        "test_accuracy": 0.7450980392156863,
+        "train_samples": 202,
+        "test_samples": 51,
+        "features": 25,
+        "class_distribution": {
+          "-1": 28,
+          "0": 191,
+          "1": 34
+        }
+      }
+    },
+    "ASURB.MX": {
+      "price_model": {
+        "success": true,
+        "train_mse": 42.168254501599094,
+        "test_mse": 121.5376830091436,
+        "train_samples": 202,
+        "test_samples": 51,
+        "features": 25
+      },
+      "signal_model": {
+        "success": true,
+        "train_accuracy": 0.995049504950495,
+        "test_accuracy": 0.8431372549019608,
+        "train_samples": 202,
+        "test_samples": 51,
+        "features": 25,
+        "class_distribution": {
+          "-1": 19,
+          "0": 210,
+          "1": 24
+        }
+      }
+    },
+    "OMAB.MX": {
+      "price_model": {
+        "success": true,
+        "train_mse": 35.692650682061824,
+        "test_mse": 162.91121990278924,
+        "train_samples": 202,
+        "test_samples": 51,
+        "features": 25
+      },
+      "signal_model": {
+        "success": true,
+        "train_accuracy": 1.0,
+        "test_accuracy": 0.7450980392156863,
+        "train_samples": 202,
+        "test_samples": 51,
+        "features": 25,
+        "class_distribution": {
+          "-1": 26,
+          "0": 195,
+          "1": 32
+        }
+      }
+    },
+    "GAPB.MX": {
+      "price_model": {
+        "success": true,
+        "train_mse": 60.469773074522685,
+        "test_mse": 283.68058004876974,
+        "train_samples": 202,
+        "test_samples": 51,
+        "features": 25
+      },
+      "signal_model": {
+        "success": true,
+        "train_accuracy": 1.0,
+        "test_accuracy": 0.7450980392156863,
+        "train_samples": 202,
+        "test_samples": 51,
+        "features": 25,
+        "class_distribution": {
+          "-1": 23,
+          "0": 195,
+          "1": 35
+        }
+      }
+    },
+    "SAN.MC": {
+      "price_model": {
+        "success": true,
+        "train_mse": 0.06710743730369438,
+        "test_mse": 0.24050099922784116,
+        "train_samples": 205,
+        "test_samples": 52,
+        "features": 25
+      },
+      "signal_model": {
+        "success": true,
+        "train_accuracy": 1.0,
+        "test_accuracy": 0.7307692307692307,
+        "train_samples": 205,
+        "test_samples": 52,
+        "features": 25,
+        "class_distribution": {
+          "-1": 24,
+          "0": 193,
+          "1": 40
+        }
+      }
+    },
+    "BBVA.MC": {
+      "price_model": {
+        "success": true,
+        "train_mse": 0.23810611999791212,
+        "test_mse": 1.248634226462871,
+        "train_samples": 205,
+        "test_samples": 52,
+        "features": 25
+      },
+      "signal_model": {
+        "success": true,
+        "train_accuracy": 0.9951219512195122,
+        "test_accuracy": 0.7692307692307693,
+        "train_samples": 205,
+        "test_samples": 52,
+        "features": 25,
+        "class_distribution": {
+          "-1": 20,
+          "0": 203,
+          "1": 34
+        }
+      }
+    },
+    "ITX.MC": {
+      "price_model": {
+        "success": true,
+        "train_mse": 0.602773852292835,
+        "test_mse": 1.5553640028594535,
+        "train_samples": 205,
+        "test_samples": 52,
+        "features": 25
+      },
+      "signal_model": {
+        "success": true,
+        "train_accuracy": 0.9951219512195122,
+        "test_accuracy": 0.8653846153846154,
+        "train_samples": 205,
+        "test_samples": 52,
+        "features": 25,
+        "class_distribution": {
+          "-1": 17,
+          "0": 222,
+          "1": 18
+        }
+      }
+    },
+    "IBE.MC": {
+      "price_model": {
+        "success": true,
+        "train_mse": 0.09939121378423176,
+        "test_mse": 0.5704122722937668,
+        "train_samples": 205,
+        "test_samples": 52,
+        "features": 25
+      },
+      "signal_model": {
+        "success": true,
+        "train_accuracy": 1.0,
+        "test_accuracy": 0.9423076923076923,
+        "train_samples": 205,
+        "test_samples": 52,
+        "features": 25,
+        "class_distribution": {
+          "-1": 6,
+          "0": 243,
+          "1": 8
+        }
+      }
+    },
+    "REP.MC": {
+      "price_model": {
+        "success": true,
+        "train_mse": 0.2293759799811658,
+        "test_mse": 0.7838993389003307,
+        "train_samples": 205,
+        "test_samples": 52,
+        "features": 25
+      },
+      "signal_model": {
+        "success": true,
+        "train_accuracy": 1.0,
+        "test_accuracy": 0.8269230769230769,
+        "train_samples": 205,
+        "test_samples": 52,
+        "features": 25,
+        "class_distribution": {
+          "-1": 20,
+          "0": 219,
+          "1": 18
+        }
+      }
+    },
+    "TEF.MC": {
+      "price_model": {
+        "success": true,
+        "train_mse": 0.0034196656344150536,
+        "test_mse": 0.01997937886988954,
+        "train_samples": 205,
+        "test_samples": 52,
+        "features": 25
+      },
+      "signal_model": {
+        "success": true,
+        "train_accuracy": 1.0,
+        "test_accuracy": 0.9038461538461539,
+        "train_samples": 205,
+        "test_samples": 52,
+        "features": 25,
+        "class_distribution": {
+          "-1": 14,
+          "0": 234,
+          "1": 9
+        }
+      }
+    },
+    "ACS.MC": {
+      "price_model": {
+        "success": true,
+        "train_mse": 2.9569059842356173,
+        "test_mse": 14.222505149666159,
+        "train_samples": 205,
+        "test_samples": 52,
+        "features": 25
+      },
+      "signal_model": {
+        "success": true,
+        "train_accuracy": 0.9951219512195122,
+        "test_accuracy": 0.8653846153846154,
+        "train_samples": 205,
+        "test_samples": 52,
+        "features": 25,
+        "class_distribution": {
+          "-1": 15,
+          "0": 212,
+          "1": 30
+        }
+      }
+    },
+    "AENA.MC": {
+      "price_model": {
+        "success": false,
+        "error": "Error en feature engineering"
+      },
+      "signal_model": {
+        "success": false,
+        "error": "Error en feature engineering"
+      }
+    },
+    "FER.MC": {
+      "price_model": {
+        "success": true,
+        "train_mse": 2.1062396531883674,
+        "test_mse": 9.561835354118175,
+        "train_samples": 204,
+        "test_samples": 52,
+        "features": 25
+      },
+      "signal_model": {
+        "success": true,
+        "train_accuracy": 1.0,
+        "test_accuracy": 0.9230769230769231,
+        "train_samples": 204,
+        "test_samples": 52,
+        "features": 25,
+        "class_distribution": {
+          "-1": 12,
+          "0": 232,
+          "1": 12
+        }
+      }
+    },
+    "GRF.MC": {
+      "price_model": {
+        "success": false,
+        "error": "No hay datos suficientes"
+      },
+      "signal_model": {
+        "success": false,
+        "error": "No hay datos suficientes"
+      }
+    },
+    "CLNX.MC": {
+      "price_model": {
+        "success": true,
+        "train_mse": 0.6438701380680008,
+        "test_mse": 2.4000998599244387,
+        "train_samples": 204,
+        "test_samples": 52,
+        "features": 25
+      },
+      "signal_model": {
+        "success": true,
+        "train_accuracy": 1.0,
+        "test_accuracy": 0.8461538461538461,
+        "train_samples": 204,
+        "test_samples": 52,
+        "features": 25,
+        "class_distribution": {
+          "-1": 22,
+          "0": 218,
+          "1": 16
+        }
+      }
+    },
+    "MEL.MC": {
+      "price_model": {
+        "success": true,
+        "train_mse": 0.012530647855015007,
+        "test_mse": 0.034906992953942055,
+        "train_samples": 204,
+        "test_samples": 52,
+        "features": 25
+      },
+      "signal_model": {
+        "success": true,
+        "train_accuracy": 1.0,
+        "test_accuracy": 0.8461538461538461,
+        "train_samples": 204,
+        "test_samples": 52,
+        "features": 25,
+        "class_distribution": {
+          "-1": 21,
+          "0": 215,
+          "1": 20
+        }
+      }
+    },
+    "MAP.MC": {
+      "price_model": {
+        "success": true,
+        "train_mse": 0.014974065981530319,
+        "test_mse": 0.07587747312994948,
+        "train_samples": 204,
+        "test_samples": 52,
+        "features": 25
+      },
+      "signal_model": {
+        "success": true,
+        "train_accuracy": 1.0,
+        "test_accuracy": 0.8461538461538461,
+        "train_samples": 204,
+        "test_samples": 52,
+        "features": 25,
+        "class_distribution": {
+          "-1": 15,
+          "0": 222,
+          "1": 19
+        }
+      }
+    },
+    "SAB.MC": {
+      "price_model": {
+        "success": true,
+        "train_mse": 0.00842379814568219,
+        "test_mse": 0.03233654697503332,
+        "train_samples": 204,
+        "test_samples": 52,
+        "features": 25
+      },
+      "signal_model": {
+        "success": true,
+        "train_accuracy": 1.0,
+        "test_accuracy": 0.7692307692307693,
+        "train_samples": 204,
+        "test_samples": 52,
+        "features": 25,
+        "class_distribution": {
+          "-1": 25,
+          "0": 200,
+          "1": 31
+        }
+      }
+    },
+    "CABK.MC": {
+      "price_model": {
+        "success": true,
+        "train_mse": 0.08641401541358552,
+        "test_mse": 0.33902311180981254,
+        "train_samples": 204,
+        "test_samples": 52,
+        "features": 25
+      },
+      "signal_model": {
+        "success": true,
+        "train_accuracy": 1.0,
+        "test_accuracy": 0.8076923076923077,
+        "train_samples": 204,
+        "test_samples": 52,
+        "features": 25,
+        "class_distribution": {
+          "-1": 18,
+          "0": 209,
+          "1": 29
+        }
+      }
+    },
+    "BKT.MC": {
+      "price_model": {
+        "success": true,
+        "train_mse": 0.1255676609308444,
+        "test_mse": 0.5482423683170018,
+        "train_samples": 204,
+        "test_samples": 52,
+        "features": 25
+      },
+      "signal_model": {
+        "success": true,
+        "train_accuracy": 1.0,
+        "test_accuracy": 0.8653846153846154,
+        "train_samples": 204,
+        "test_samples": 52,
+        "features": 25,
+        "class_distribution": {
+          "-1": 14,
+          "0": 217,
+          "1": 25
+        }
+      }
+    },
+    "ENG.MC": {
+      "price_model": {
+        "success": true,
+        "train_mse": 0.023881640357990418,
+        "test_mse": 0.11966232375307942,
+        "train_samples": 204,
+        "test_samples": 52,
+        "features": 25
+      },
+      "signal_model": {
+        "success": true,
+        "train_accuracy": 1.0,
+        "test_accuracy": 0.9230769230769231,
+        "train_samples": 204,
+        "test_samples": 52,
+        "features": 25,
+        "class_distribution": {
+          "-1": 10,
+          "0": 239,
+          "1": 7
+        }
+      }
+    },
+    "CIE.MC": {
+      "price_model": {
+        "success": true,
+        "train_mse": 0.5096027578981129,
+        "test_mse": 1.7546264268281218,
+        "train_samples": 204,
+        "test_samples": 52,
+        "features": 25
+      },
+      "signal_model": {
+        "success": true,
+        "train_accuracy": 1.0,
+        "test_accuracy": 0.9038461538461539,
+        "train_samples": 204,
+        "test_samples": 52,
+        "features": 25,
+        "class_distribution": {
+          "-1": 11,
+          "0": 232,
+          "1": 13
+        }
+      }
+    },
+    "COL.MC": {
+      "price_model": {
+        "success": true,
+        "train_mse": 0.005087421672601813,
+        "test_mse": 0.014931022377844714,
+        "train_samples": 204,
+        "test_samples": 52,
+        "features": 25
+      },
+      "signal_model": {
+        "success": true,
+        "train_accuracy": 1.0,
+        "test_accuracy": 0.9230769230769231,
+        "train_samples": 204,
+        "test_samples": 52,
+        "features": 25,
+        "class_distribution": {
+          "-1": 10,
+          "0": 237,
+          "1": 9
+        }
+      }
+    },
+    "ALM.MC": {
+      "price_model": {
+        "success": true,
+        "train_mse": 0.07682704401112914,
+        "test_mse": 0.21877671671376075,
+        "train_samples": 204,
+        "test_samples": 52,
+        "features": 25
+      },
+      "signal_model": {
+        "success": true,
+        "train_accuracy": 0.9950980392156863,
+        "test_accuracy": 0.8076923076923077,
+        "train_samples": 204,
+        "test_samples": 52,
+        "features": 25,
+        "class_distribution": {
+          "-1": 20,
+          "0": 212,
+          "1": 24
+        }
+      }
+    },
+    "ANA.MC": {
+      "price_model": {
+        "success": true,
+        "train_mse": 39.06788047530378,
+        "test_mse": 186.85069135363386,
+        "train_samples": 204,
+        "test_samples": 52,
+        "features": 25
+      },
+      "signal_model": {
+        "success": true,
+        "train_accuracy": 1.0,
+        "test_accuracy": 0.7884615384615384,
+        "train_samples": 204,
+        "test_samples": 52,
+        "features": 25,
+        "class_distribution": {
+          "-1": 16,
+          "0": 207,
+          "1": 33
+        }
+      }
+    },
+    "SOL.MC": {
+      "price_model": {
+        "success": true,
+        "train_mse": 0.013700580230946129,
+        "test_mse": 1.68863500205327,
+        "train_samples": 204,
+        "test_samples": 52,
+        "features": 25
+      },
+      "signal_model": {
+        "success": true,
+        "train_accuracy": 0.9901960784313726,
+        "test_accuracy": 0.9423076923076923,
+        "train_samples": 204,
+        "test_samples": 52,
+        "features": 25,
+        "class_distribution": {
+          "-1": 12,
+          "0": 232,
+          "1": 12
+        }
+      }
+    },
+    "PHM.MC": {
+      "price_model": {
+        "success": true,
+        "train_mse": 1.888451213941338,
+        "test_mse": 5.894464597428438,
+        "train_samples": 204,
+        "test_samples": 52,
+        "features": 25
+      },
+      "signal_model": {
+        "success": true,
+        "train_accuracy": 1.0,
+        "test_accuracy": 0.5769230769230769,
+        "train_samples": 204,
+        "test_samples": 52,
+        "features": 25,
+        "class_distribution": {
+          "-1": 42,
+          "0": 167,
+          "1": 47
+        }
+      }
+    },
+    "RED.MC": {
+      "price_model": {
+        "success": true,
+        "train_mse": 0.07380168489233209,
+        "test_mse": 0.26299418047704787,
+        "train_samples": 204,
+        "test_samples": 52,
+        "features": 25
+      },
+      "signal_model": {
+        "success": true,
+        "train_accuracy": 0.9950980392156863,
+        "test_accuracy": 0.9230769230769231,
+        "train_samples": 204,
+        "test_samples": 52,
+        "features": 25,
+        "class_distribution": {
+          "-1": 11,
+          "0": 237,
+          "1": 8
+        }
+      }
+    },
+    "AMS.MC": {
+      "price_model": {
+        "success": true,
+        "train_mse": 0.8698889640527315,
+        "test_mse": 5.120719640788183,
+        "train_samples": 204,
+        "test_samples": 52,
+        "features": 25
+      },
+      "signal_model": {
+        "success": true,
+        "train_accuracy": 1.0,
+        "test_accuracy": 0.8653846153846154,
+        "train_samples": 204,
+        "test_samples": 52,
+        "features": 25,
+        "class_distribution": {
+          "-1": 16,
+          "0": 218,
+          "1": 22
+        }
+      }
+    },
+    "ARC.MC": {
+      "price_model": {
+        "success": false,
+        "error": "No hay datos suficientes"
+      },
+      "signal_model": {
+        "success": false,
+        "error": "No hay datos suficientes"
+      }
+    },
+    "ENAG.MC": {
+      "price_model": {
+        "success": false,
+        "error": "No hay datos suficientes"
+      },
+      "signal_model": {
+        "success": false,
+        "error": "No hay datos suficientes"
+      }
+    },
+    "VIS.MC": {
+      "price_model": {
+        "success": true,
+        "train_mse": 0.7324662326299773,
+        "test_mse": 3.259778932276496,
+        "train_samples": 204,
+        "test_samples": 52,
+        "features": 25
+      },
+      "signal_model": {
+        "success": true,
+        "train_accuracy": 0.9950980392156863,
+        "test_accuracy": 0.9615384615384616,
+        "train_samples": 204,
+        "test_samples": 52,
+        "features": 25,
+        "class_distribution": {
+          "-1": 3,
+          "0": 248,
+          "1": 5
+        }
+      }
+    },
+    "SGRE.MC": {
+      "price_model": {
+        "success": false,
+        "error": "No hay datos suficientes"
+      },
+      "signal_model": {
+        "success": false,
+        "error": "No hay datos suficientes"
+      }
+    },
+    "TRE.MC": {
+      "price_model": {
+        "success": true,
+        "train_mse": 1.2490043228775634,
+        "test_mse": 6.7478661641255195,
+        "train_samples": 204,
+        "test_samples": 52,
+        "features": 25
+      },
+      "signal_model": {
+        "success": true,
+        "train_accuracy": 1.0,
+        "test_accuracy": 0.7115384615384616,
+        "train_samples": 204,
+        "test_samples": 52,
+        "features": 25,
+        "class_distribution": {
+          "-1": 27,
+          "0": 183,
+          "1": 46
+        }
+      }
+    }
+  }
+}

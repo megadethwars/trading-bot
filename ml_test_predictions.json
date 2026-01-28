@@ -1,0 +1,117 @@
+{
+  "BIMBOA.MX": {
+    "price": {
+      "ticker": "BIMBOA.MX",
+      "current_price": 60.22999954223633,
+      "predicted_price": 59.34997073734373,
+      "price_change_pct": -1.4611137499270204,
+      "confidence": "Media",
+      "timestamp": "2026-01-27T23:48:29.142974"
+    },
+    "signal": {
+      "ticker": "BIMBOA.MX",
+      "signal": "HOLD",
+      "signal_code": 0,
+      "confidence": "Alta",
+      "probability": 0.9001217867217209,
+      "probabilities": {
+        "SELL": 0.060873273620125304,
+        "HOLD": 0.9001217867217209,
+        "BUY": 0.039004939658153576
+      },
+      "timestamp": "2026-01-27T23:48:29.193043"
+    }
+  },
+  "SAN.MC": {
+    "price": {
+      "ticker": "SAN.MC",
+      "current_price": 10.788000106811523,
+      "predicted_price": 10.423979937576112,
+      "price_change_pct": -3.374306318421056,
+      "confidence": "Media",
+      "timestamp": "2026-01-27T23:48:29.228054"
+    },
+    "signal": {
+      "ticker": "SAN.MC",
+      "signal": "HOLD",
+      "signal_code": 0,
+      "confidence": "Alta",
+      "probability": 0.9762594371997254,
+      "probabilities": {
+        "SELL": 0.01,
+        "HOLD": 0.9762594371997254,
+        "BUY": 0.013740562800274535
+      },
+      "timestamp": "2026-01-27T23:48:29.278616"
+    }
+  },
+  "BBVA.MC": {
+    "price": {
+      "ticker": "BBVA.MC",
+      "current_price": 21.6299991607666,
+      "predicted_price": 20.495628505532707,
+      "price_change_pct": -5.244432266513738,
+      "confidence": "Media",
+      "timestamp": "2026-01-27T23:48:29.312741"
+    },
+    "signal": {
+      "ticker": "BBVA.MC",
+      "signal": "HOLD",
+      "signal_code": 0,
+      "confidence": "Alta",
+      "probability": 0.7783935551190574,
+      "probabilities": {
+        "SELL": 0.13780743483346258,
+        "HOLD": 0.7783935551190574,
+        "BUY": 0.08379901004748007
+      },
+      "timestamp": "2026-01-27T23:48:29.363990"
+    }
+  },
+  "TEF.MC": {
+    "price": {
+      "ticker": "TEF.MC",
+      "current_price": 3.3469998836517334,
+      "predicted_price": 3.367606395571006,
+      "price_change_pct": 0.6156711274453343,
+      "confidence": "Media",
+      "timestamp": "2026-01-27T23:48:29.398691"
+    },
+    "signal": {
+      "ticker": "TEF.MC",
+      "signal": "HOLD",
+      "signal_code": 0,
+      "confidence": "Alta",
+      "probability": 0.877548087004527,
+      "probabilities": {
+        "SELL": 0.08878941306691511,
+        "HOLD": 0.877548087004527,
+        "BUY": 0.03366249992855796
+      },
+      "timestamp": "2026-01-27T23:48:29.449400"
+    }
+  },
+  "WALMEX.MX": {
+    "price": {
+      "ticker": "WALMEX.MX",
+      "current_price": 58.040000915527344,
+      "predicted_price": 56.7654021450922,
+      "price_change_pct": -2.1960695215877393,
+      "confidence": "Media",
+      "timestamp": "2026-01-27T23:48:29.484522"
+    },
+    "signal": {
+      "ticker": "WALMEX.MX",
+      "signal": "HOLD",
+      "signal_code": 0,
+      "confidence": "Alta",
+      "probability": 0.8313080915317015,
+      "probabilities": {
+        "SELL": 0.09185118052036131,
+        "HOLD": 0.8313080915317015,
+        "BUY": 0.07684072794793727
+      },
+      "timestamp": "2026-01-27T23:48:29.536891"
+    }
+  }
+}

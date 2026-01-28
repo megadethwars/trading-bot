@@ -10,12 +10,14 @@ import json
 from database import TradingDatabase
 from processor import Accion
 from acciones import ACCIONES_IPC_IBEX
+from ml_engine import TradingMLEngine
 import yfinance as yf
 
 app = Flask(__name__)
 
 # Configuración
 DATABASE_PATH = 'trading_data.db'
+ml_engine = TradingMLEngine(DATABASE_PATH)
 
 def get_db_connection():
     """Obtiene conexión a la base de datos"""
@@ -221,6 +223,75 @@ def api_analisis_individual(symbol):
             'status': 'success',
             'symbol': symbol,
             'analysis': resultado,
+            'timestamp': datetime.datetime.now().isoformat()
+        })
+    except Exception as e:
+        return jsonify({
+            'status': 'error',
+            'message': str(e)
+        }), 500
+
+@app.route('/api/ml/predict/<symbol>')
+def api_ml_predict(symbol):
+    """API endpoint para predicción ML de precios y señales"""
+    try:
+        # Verificar si el símbolo existe en nuestras listas
+        todos_los_simbolos = [accion[0] for accion in ACCIONES_IPC_IBEX]
+        if symbol not in todos_los_simbolos:
+            return jsonify({
+                'status': 'error',
+                'message': f'Símbolo {symbol} no encontrado'
+            }), 404
+        
+        # Obtener predicciones ML
+        price_prediction = ml_engine.predict_price(symbol)
+        signal_prediction = ml_engine.predict_signal(symbol)
+        
+        return jsonify({
+            'status': 'success',
+            'symbol': symbol,
+            'predictions': {
+                'price': price_prediction,
+                'signal': signal_prediction
+            },
+            'timestamp': datetime.datetime.now().isoformat()
+        })
+    except Exception as e:
+        return jsonify({
+            'status': 'error',
+            'message': str(e)
+        }), 500
+
+@app.route('/api/ml/train/<symbol>')
+def api_ml_train(symbol):
+    """API endpoint para entrenar modelos ML de un símbolo específico"""
+    try:
+        # Verificar si el símbolo existe en nuestras listas
+        todos_los_simbolos = [accion[0] for accion in ACCIONES_IPC_IBEX]
+        if symbol not in todos_los_simbolos:
+            return jsonify({
+                'status': 'error',
+                'message': f'Símbolo {symbol} no encontrado'
+            }), 404
+        
+        # Entrenar modelos en un hilo separado para no bloquear
+        import threading
+        
+        def train_models():
+            try:
+                price_result = ml_engine.train_price_prediction_model(symbol)
+                signal_result = ml_engine.train_signal_classification_model(symbol)
+                print(f"ML Training completed for {symbol}: Price={price_result.get('success')}, Signal={signal_result.get('success')}")
+            except Exception as e:
+                print(f"Error en entrenamiento ML para {symbol}: {e}")
+        
+        thread = threading.Thread(target=train_models)
+        thread.daemon = True
+        thread.start()
+        
+        return jsonify({
+            'status': 'success',
+            'message': f'Entrenamiento ML iniciado para {symbol}',
             'timestamp': datetime.datetime.now().isoformat()
         })
     except Exception as e:

@@ -2,7 +2,7 @@
 ACCIONES_IPC_IBEX = [
 	# México (IPC)
 	('ALFAA.MX', 'Alfa', 'Mexico'),
-	('AMXL.MX', 'América Móvil', 'Mexico'),
+	('AMX', 'América Móvil', 'Mexico'),
 	('BIMBOA.MX', 'Grupo Bimbo', 'Mexico'),
 	('CEMEXCPO.MX', 'Cemex', 'Mexico'),
 	('FEMSAUBD.MX', 'FEMSA', 'Mexico'),

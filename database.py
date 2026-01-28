@@ -122,9 +122,13 @@ class TradingDatabase:
             'Low': 'low',
             'Close': 'close',
             'Volume': 'volume',
-            'Adj Close': 'adj_close'
+            'Adj Close': 'adj_close'  # Fallback si existe
         }
         df_copy.rename(columns=column_mapping, inplace=True)
+        
+        # FIX: yfinance ya no devuelve 'Adj Close', usar 'close' como adj_close
+        if 'adj_close' not in df_copy.columns and 'close' in df_copy.columns:
+            df_copy['adj_close'] = df_copy['close']  # Close ya está ajustado automáticamente
         
         # Seleccionar solo las columnas que existen en el DataFrame
         available_columns = ['ticker', 'date']
