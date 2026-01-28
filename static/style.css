@@ -1,0 +1,300 @@
+/* Trading Bot V1 Dashboard - Estilos Personalizados */
+
+:root {
+    --primary-color: #2563eb;
+    --success-color: #059669;
+    --warning-color: #d97706;
+    --danger-color: #dc2626;
+    --info-color: #0891b2;
+    --light-bg: #f8fafc;
+    --dark-bg: #1e293b;
+}
+
+body {
+    background-color: var(--light-bg);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Estadísticas del portafolio */
+.stat-card {
+    background: white;
+    border-radius: 8px;
+    padding: 1.5rem;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.stat-number {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    line-height: 1;
+}
+
+.stat-label {
+    font-size: 0.875rem;
+    color: #64748b;
+    margin-bottom: 0;
+    font-weight: 500;
+}
+
+/* Cards de alertas */
+.alert-card {
+    border: none;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+    margin-bottom: 1rem;
+}
+
+.alert-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+}
+
+.alert-card.priority-danger {
+    border-left: 4px solid var(--danger-color);
+}
+
+.alert-card.priority-warning {
+    border-left: 4px solid var(--warning-color);
+}
+
+.alert-card.priority-success {
+    border-left: 4px solid var(--success-color);
+}
+
+.alert-card.priority-info {
+    border-left: 4px solid var(--info-color);
+}
+
+.alert-symbol {
+    font-family: 'Courier New', monospace;
+    font-weight: bold;
+    font-size: 1.1rem;
+}
+
+.alert-price {
+    font-size: 1.25rem;
+    font-weight: 600;
+}
+
+.alert-conditions .badge {
+    margin: 0.2rem;
+    font-size: 0.75rem;
+}
+
+.alert-rsi {
+    font-family: 'Courier New', monospace;
+    font-weight: bold;
+}
+
+/* Badges de recomendaciones */
+.rec-badge {
+    margin: 0.25rem;
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    font-weight: 600;
+}
+
+.rec-badge.BUY {
+    background-color: var(--success-color);
+    color: white;
+}
+
+.rec-badge.SELL {
+    background-color: var(--danger-color);
+    color: white;
+}
+
+.rec-badge.HOLD {
+    background-color: var(--warning-color);
+    color: white;
+}
+
+/* Botones personalizados */
+.btn-analyze {
+    background: linear-gradient(135deg, var(--primary-color), var(--info-color));
+    border: none;
+    color: white;
+    font-weight: 500;
+    padding: 0.375rem 0.75rem;
+    border-radius: 6px;
+    transition: all 0.3s ease;
+}
+
+.btn-analyze:hover {
+    background: linear-gradient(135deg, #1d4ed8, #0e7490);
+    transform: translateY(-1px);
+    color: white;
+}
+
+/* Animaciones */
+.fade-in {
+    animation: fadeIn 0.5s ease-in;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.pulse {
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}
+
+/* Estados de carga */
+.loading-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(255, 255, 255, 0.8);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+    .stat-number {
+        font-size: 2rem;
+    }
+    
+    .stat-card {
+        padding: 1rem;
+        margin-bottom: 1rem;
+    }
+    
+    .alert-card {
+        margin-bottom: 0.75rem;
+    }
+}
+
+/* Toast customization */
+.toast {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    border-radius: 8px;
+}
+
+.toast-header {
+    background: var(--primary-color);
+    color: white;
+    border-radius: 8px 8px 0 0;
+}
+
+/* Modal customization */
+.modal-content {
+    border-radius: 12px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+}
+
+.modal-header {
+    border-bottom: 1px solid #e2e8f0;
+    background: var(--light-bg);
+    border-radius: 12px 12px 0 0;
+}
+
+/* Filtros */
+.form-select, .form-control {
+    border-radius: 6px;
+    border: 1px solid #d1d5db;
+    transition: all 0.2s ease;
+}
+
+.form-select:focus, .form-control:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 0.2rem rgba(37, 99, 235, 0.25);
+}
+
+/* Navbar customization */
+.navbar-brand {
+    font-weight: 700;
+    font-size: 1.5rem;
+}
+
+.navbar-text {
+    font-size: 0.9rem;
+    opacity: 0.9;
+}
+
+/* Empty state */
+.empty-state {
+    text-align: center;
+    padding: 3rem 1rem;
+    color: #64748b;
+}
+
+.empty-state i {
+    font-size: 4rem;
+    margin-bottom: 1rem;
+    opacity: 0.5;
+}
+
+/* Analysis content styling */
+.analysis-item {
+    background: #f8fafc;
+    border-radius: 8px;
+    padding: 1rem;
+    margin-bottom: 1rem;
+    border-left: 3px solid var(--primary-color);
+}
+
+.analysis-item h6 {
+    color: var(--primary-color);
+    margin-bottom: 0.5rem;
+}
+
+.analysis-value {
+    font-family: 'Courier New', monospace;
+    font-weight: bold;
+}
+
+/* Technical indicators styling */
+.tech-indicator {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.5rem 0;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.tech-indicator:last-child {
+    border-bottom: none;
+}
+
+.tech-label {
+    font-weight: 500;
+    color: #374151;
+}
+
+.tech-value {
+    font-family: 'Courier New', monospace;
+    font-weight: bold;
+}
+
+.tech-value.positive {
+    color: var(--success-color);
+}
+
+.tech-value.negative {
+    color: var(--danger-color);
+}
+
+.tech-value.neutral {
+    color: var(--info-color);
+}
