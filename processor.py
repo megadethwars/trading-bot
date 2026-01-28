@@ -139,9 +139,5 @@ for accion in ACCIONES:
         #accion.graficar(datos_limpios)
     else:
         print("No hay datos descargados para mostrar.")
-
-
-
-
         print(f"Recomendación: {accion.recomendar(datos_limpios)}\n")
 
