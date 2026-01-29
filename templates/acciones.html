@@ -1,0 +1,363 @@
+{% extends "base.html" %}
+
+{% block title %}Trading Bot V1 - Acciones{% endblock %}
+
+{% block extra_head %}
+<style>
+    .classification-badge {
+        font-size: 0.75rem;
+        font-weight: 600;
+    }
+    .rsi-sobrecompra { background-color: #28a745 !important; }
+    .rsi-compra { background-color: #20c997 !important; }
+    .rsi-neutral { background-color: #6c757d !important; }
+    .rsi-venta { background-color: #fd7e14 !important; }
+    .rsi-sobreventa { background-color: #dc3545 !important; }
+    .rsi-sin_datos { background-color: #6f42c1 !important; }
+    
+    .tendencia-alcista { color: #28a745; }
+    .tendencia-bajista { color: #dc3545; }
+    .tendencia-neutral { color: #6c757d; }
+    
+    .filters-card {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<!-- Resumen Estadístico -->
+<div class="row mt-3">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header">
+                <h5><i class="fas fa-chart-bar me-2"></i>Resumen de Acciones</h5>
+            </div>
+            <div class="card-body">
+                <div class="row" id="accionesResumen">
+                    <div class="col-md-2">
+                        <div class="stat-card text-center">
+                            <h3 class="stat-number text-primary" id="totalAcciones">-</h3>
+                            <p class="stat-label">Total Acciones</p>
+                        </div>
+                    </div>
+                    <div class="col-md-2">
+                        <div class="stat-card text-center">
+                            <h3 class="stat-number text-success" id="alcistasCount">-</h3>
+                            <p class="stat-label">Tendencia Alcista</p>
+                        </div>
+                    </div>
+                    <div class="col-md-2">
+                        <div class="stat-card text-center">
+                            <h3 class="stat-number text-danger" id="bajistasCount">-</h3>
+                            <p class="stat-label">Tendencia Bajista</p>
+                        </div>
+                    </div>
+                    <div class="col-md-2">
+                        <div class="stat-card text-center">
+                            <h3 class="stat-number text-success" id="sobrecompraCount">-</h3>
+                            <p class="stat-label">Sobrecompra</p>
+                        </div>
+                    </div>
+                    <div class="col-md-2">
+                        <div class="stat-card text-center">
+                            <h3 class="stat-number text-danger" id="sobreventaCount">-</h3>
+                            <p class="stat-label">Sobreventa</p>
+                        </div>
+                    </div>
+                    <div class="col-md-2">
+                        <div class="stat-card text-center">
+                            <h3 class="stat-number text-secondary" id="neutralCount">-</h3>
+                            <p class="stat-label">Neutral</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Filtros -->
+<div class="row mt-3">
+    <div class="col-12">
+        <div class="card filters-card">
+            <div class="card-body">
+                <div class="row align-items-center">
+                    <div class="col-md-3">
+                        <label class="form-label"><i class="fas fa-filter me-1"></i>Clasificación RSI</label>
+                        <select class="form-select" id="filtroRSI">
+                            <option value="">Todas las clasificaciones</option>
+                            <option value="sobrecompra">🟢 Sobrecompra (Compra fuerte)</option>
+                            <option value="compra">🟢 Compra</option>
+                            <option value="neutral">🔵 Neutral</option>
+                            <option value="venta">🟠 Venta</option>
+                            <option value="sobreventa">🔴 Sobreventa</option>
+                            <option value="sin_datos">⚪ Sin datos</option>
+                        </select>
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label"><i class="fas fa-trending-up me-1"></i>Tendencia</label>
+                        <select class="form-select" id="filtroTendencia">
+                            <option value="">Todas las tendencias</option>
+                            <option value="alcista">📈 Alcista</option>
+                            <option value="bajista">📉 Bajista</option>
+                            <option value="neutral">➡️ Neutral</option>
+                        </select>
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label"><i class="fas fa-search me-1"></i>Buscar Acción</label>
+                        <input type="text" class="form-control" id="buscarAccion" placeholder="Ticker o nombre...">
+                    </div>
+                    <div class="col-md-3 d-flex align-items-end">
+                        <button class="btn btn-light me-2" onclick="aplicarFiltros()">
+                            <i class="fas fa-filter me-1"></i>Filtrar
+                        </button>
+                        <button class="btn btn-outline-light" onclick="limpiarFiltros()">
+                            <i class="fas fa-times me-1"></i>Limpiar
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Lista de Acciones -->
+<div class="row mt-3">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <h5><i class="fas fa-list me-2"></i>Lista de Acciones <span id="resultadosCount" class="badge bg-primary ms-2">0</span></h5>
+                <div>
+                    <button class="btn btn-sm btn-outline-primary" onclick="ordenarPor('ticker')">
+                        <i class="fas fa-sort-alpha-down me-1"></i>Ticker
+                    </button>
+                    <button class="btn btn-sm btn-outline-primary" onclick="ordenarPor('rsi')">
+                        <i class="fas fa-sort-numeric-down me-1"></i>RSI
+                    </button>
+                    <button class="btn btn-sm btn-outline-primary" onclick="ordenarPor('precio')">
+                        <i class="fas fa-dollar-sign me-1"></i>Precio
+                    </button>
+                </div>
+            </div>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-hover">
+                        <thead class="table-dark">
+                            <tr>
+                                <th>Ticker</th>
+                                <th>Nombre</th>
+                                <th>Precio</th>
+                                <th>RSI</th>
+                                <th>Clasificación RSI</th>
+                                <th>Tendencia</th>
+                                <th>SMA20</th>
+                                <th>SMA50</th>
+                                <th>Volumen</th>
+                                <th>Fecha</th>
+                            </tr>
+                        </thead>
+                        <tbody id="accionesTable">
+                            <tr>
+                                <td colspan="10" class="text-center py-4">
+                                    <div class="spinner-border text-primary" role="status">
+                                        <span class="visually-hidden">Cargando...</span>
+                                    </div>
+                                    <p class="mt-2">Cargando acciones...</p>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+// Variables globales
+let accionesDatos = [];
+let filtroActual = {};
+
+// Función para cargar datos
+async function cargarAcciones() {
+    try {
+        const response = await fetch('/api/acciones');
+        const data = await response.json();
+        
+        if (data.status === 'success') {
+            accionesDatos = data.acciones;
+            actualizarResumen(data.resumen);
+            mostrarAcciones(accionesDatos);
+            document.getElementById('resultadosCount').textContent = data.total;
+        } else {
+            console.error('Error:', data.message);
+            mostrarError('Error cargando acciones: ' + data.message);
+        }
+    } catch (error) {
+        console.error('Error:', error);
+        mostrarError('Error de conexión');
+    }
+}
+
+// Actualizar resumen estadístico
+function actualizarResumen(resumen) {
+    document.getElementById('totalAcciones').textContent = 
+        Object.values(resumen.clasificacion_rsi).reduce((a, b) => a + b, 0);
+    document.getElementById('alcistasCount').textContent = resumen.tendencia.alcista || 0;
+    document.getElementById('bajistasCount').textContent = resumen.tendencia.bajista || 0;
+    document.getElementById('neutralCount').textContent = resumen.tendencia.neutral || 0;
+    document.getElementById('sobrecompraCount').textContent = resumen.clasificacion_rsi.sobrecompra || 0;
+    document.getElementById('sobreventaCount').textContent = resumen.clasificacion_rsi.sobreventa || 0;
+}
+
+// Mostrar acciones en tabla
+function mostrarAcciones(acciones) {
+    const tbody = document.getElementById('accionesTable');
+    
+    if (acciones.length === 0) {
+        tbody.innerHTML = `
+            <tr>
+                <td colspan="10" class="text-center py-4">
+                    <i class="fas fa-search fa-2x text-muted mb-2"></i>
+                    <p class="text-muted">No se encontraron acciones con los filtros aplicados</p>
+                </td>
+            </tr>
+        `;
+        return;
+    }
+    
+    tbody.innerHTML = acciones.map(accion => `
+        <tr>
+            <td><strong>${accion.ticker}</strong></td>
+            <td>${accion.nombre}</td>
+            <td>$${accion.precio.toFixed(4)}</td>
+            <td>${accion.rsi ? accion.rsi.toFixed(2) : 'N/A'}</td>
+            <td>
+                <span class="badge classification-badge rsi-${accion.clasificacion_rsi}">
+                    ${accion.clasificacion_rsi.replace('_', ' ').toUpperCase()}
+                </span>
+            </td>
+            <td><span class="tendencia-${accion.tendencia}">
+                <i class="fas fa-arrow-${accion.tendencia === 'alcista' ? 'up' : accion.tendencia === 'bajista' ? 'down' : 'right'}"></i>
+                ${accion.tendencia.charAt(0).toUpperCase() + accion.tendencia.slice(1)}
+            </span></td>
+            <td>${accion.sma20 ? '$' + accion.sma20.toFixed(4) : 'N/A'}</td>
+            <td>${accion.sma50 ? '$' + accion.sma50.toFixed(4) : 'N/A'}</td>
+            <td>${accion.volume.toLocaleString()}</td>
+            <td>${accion.fecha}</td>
+        </tr>
+    `).join('');
+}
+
+// Aplicar filtros
+async function aplicarFiltros() {
+    const filtroRSI = document.getElementById('filtroRSI').value;
+    const filtroTendencia = document.getElementById('filtroTendencia').value;
+    const busqueda = document.getElementById('buscarAccion').value.toLowerCase();
+    
+    let url = '/api/acciones?';
+    const params = [];
+    
+    if (filtroRSI) params.push(`rsi=${filtroRSI}`);
+    if (filtroTendencia) params.push(`tendencia=${filtroTendencia}`);
+    
+    url += params.join('&');
+    
+    try {
+        const response = await fetch(url);
+        const data = await response.json();
+        
+        if (data.status === 'success') {
+            let acciones = data.acciones;
+            
+            // Filtro de búsqueda local
+            if (busqueda) {
+                acciones = acciones.filter(acc => 
+                    acc.ticker.toLowerCase().includes(busqueda) ||
+                    acc.nombre.toLowerCase().includes(busqueda)
+                );
+            }
+            
+            mostrarAcciones(acciones);
+            document.getElementById('resultadosCount').textContent = acciones.length;
+        }
+    } catch (error) {
+        console.error('Error aplicando filtros:', error);
+        mostrarError('Error aplicando filtros');
+    }
+}
+
+// Limpiar filtros
+function limpiarFiltros() {
+    document.getElementById('filtroRSI').value = '';
+    document.getElementById('filtroTendencia').value = '';
+    document.getElementById('buscarAccion').value = '';
+    mostrarAcciones(accionesDatos);
+    document.getElementById('resultadosCount').textContent = accionesDatos.length;
+}
+
+// Ordenar por campo
+function ordenarPor(campo) {
+    let acciones = [...accionesDatos];
+    
+    acciones.sort((a, b) => {
+        let valorA = a[campo];
+        let valorB = b[campo];
+        
+        if (campo === 'ticker' || campo === 'nombre') {
+            return valorA.localeCompare(valorB);
+        } else if (campo === 'rsi' || campo === 'precio') {
+            if (valorA === null) return 1;
+            if (valorB === null) return -1;
+            return valorB - valorA;
+        }
+        
+        return 0;
+    });
+    
+    mostrarAcciones(acciones);
+}
+
+// Función refresh general
+function refreshData() {
+    cargarAcciones();
+    document.getElementById('lastUpdate').textContent = `Última actualización: ${new Date().toLocaleTimeString()}`;
+}
+
+// Mostrar error
+function mostrarError(mensaje) {
+    const toastContainer = document.getElementById('toastContainer');
+    const toast = document.createElement('div');
+    toast.className = 'toast show';
+    toast.innerHTML = `
+        <div class="toast-header bg-danger text-white">
+            <strong class="me-auto">Error</strong>
+            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="toast"></button>
+        </div>
+        <div class="toast-body">${mensaje}</div>
+    `;
+    toastContainer.appendChild(toast);
+    
+    setTimeout(() => toast.remove(), 5000);
+}
+
+// Inicialización
+document.addEventListener('DOMContentLoaded', function() {
+    cargarAcciones();
+    
+    // Auto-refresh cada 60 segundos
+    setInterval(refreshData, 60000);
+    
+    // Enter en búsqueda
+    document.getElementById('buscarAccion').addEventListener('keypress', function(e) {
+        if (e.key === 'Enter') {
+            aplicarFiltros();
+        }
+    });
+});
+</script>
+{% endblock %}

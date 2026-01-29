@@ -16,8 +16,13 @@ acciones_service = AccionesService(config.DATABASE_PATH)
 
 @main_bp.route('/')
 def dashboard():
-    """Página principal del dashboard"""
-    return render_template('dashboard.html')
+    """Página principal del dashboard - Alertas"""
+    return render_template('dashboard.html', active_page='alertas')
+
+@main_bp.route('/acciones')
+def acciones_dashboard():
+    """Dashboard de acciones clasificadas"""
+    return render_template('acciones.html', active_page='acciones')
 
 @main_bp.route('/api/alertas')
 def api_alertas():
