@@ -37,16 +37,15 @@ def api_ml_predict(symbol):
             response['predictions']['price'] = {
                 'current': float(price_pred['current_price']),
                 'predicted': float(price_pred['predicted_price']),
-                'change': float(price_pred['predicted_change']),
-                'change_pct': float(price_pred['predicted_change_pct']),
-                'confidence': float(price_pred['confidence'])
+                'change_pct': float(price_pred['price_change_pct']),
+                'confidence': price_pred['confidence']
             }
         
         if signal_pred is not None:
             response['predictions']['signal'] = {
                 'signal': signal_pred['signal'],
-                'confidence': float(signal_pred['confidence']),
-                'recommendation': signal_pred['recommendation']
+                'confidence': signal_pred['confidence'],
+                'probability': float(signal_pred['probability'])
             }
         
         return jsonify(response)

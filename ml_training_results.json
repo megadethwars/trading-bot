@@ -1,13 +1,11 @@
 {
-  "timestamp": "2026-01-27T23:48:16.669679",
+  "timestamp": "2026-01-28T11:50:32.301235",
   "total_symbols": 51,
-  "successful_price_models": 44,
-  "successful_signal_models": 44,
+  "successful_price_models": 46,
+  "successful_signal_models": 46,
   "failed_symbols": [
-    "AMXL.MX",
     "MEXCHEM.MX",
     "AENA.MC",
-    "GRF.MC",
     "ARC.MC",
     "ENAG.MC",
     "SGRE.MC"
@@ -16,55 +14,68 @@
     "ALFAA.MX": {
       "price_model": {
         "success": true,
-        "train_mse": 0.06965961248785524,
-        "test_mse": 0.13807896596514438,
-        "train_samples": 200,
+        "train_mse": 0.06541922235251751,
+        "test_mse": 0.11660437804366389,
+        "train_samples": 203,
+        "test_samples": 51,
+        "features": 25
+      },
+      "signal_model": {
+        "success": true,
+        "train_accuracy": 0.9950738916256158,
+        "test_accuracy": 0.7647058823529411,
+        "train_samples": 203,
+        "test_samples": 51,
+        "features": 25,
+        "class_distribution": {
+          "-1": 25,
+          "0": 192,
+          "1": 37
+        }
+      }
+    },
+    "AMX": {
+      "price_model": {
+        "success": true,
+        "train_mse": 0.36119550879266876,
+        "test_mse": 2.633231313089626,
+        "train_samples": 202,
         "test_samples": 51,
         "features": 25
       },
       "signal_model": {
         "success": true,
         "train_accuracy": 1.0,
-        "test_accuracy": 0.7254901960784313,
-        "train_samples": 200,
+        "test_accuracy": 0.8627450980392157,
+        "train_samples": 202,
         "test_samples": 51,
         "features": 25,
         "class_distribution": {
-          "-1": 25,
-          "0": 189,
-          "1": 37
+          "-1": 11,
+          "0": 219,
+          "1": 23
         }
-      }
-    },
-    "AMXL.MX": {
-      "price_model": {
-        "success": false,
-        "error": "No hay datos suficientes"
-      },
-      "signal_model": {
-        "success": false,
-        "error": "No hay datos suficientes"
       }
     },
     "BIMBOA.MX": {
       "price_model": {
         "success": true,
-        "train_mse": 0.7998175063387039,
-        "test_mse": 3.6898448631924454,
-        "train_samples": 202,
+        "train_mse": 0.7510988285637739,
+        "test_mse": 3.957723725916828,
+        "train_samples": 204,
         "test_samples": 51,
         "features": 25
       },
       "signal_model": {
         "success": true,
         "train_accuracy": 1.0,
-        "test_accuracy": 0.803921568627451,
-        "train_samples": 202,
+        "test_accuracy": 0.8235294117647058,
+        "train_samples": 204,
         "test_samples": 51,
         "features": 25,
         "class_distribution": {
           "-1": 23,
-          "0": 202,
+          "0": 204,
           "1": 28
         }
       }
@@ -72,22 +83,22 @@
     "CEMEXCPO.MX": {
       "price_model": {
         "success": true,
-        "train_mse": 0.28892428260824415,
-        "test_mse": 2.443197821751111,
-        "train_samples": 202,
-        "test_samples": 51,
+        "train_mse": 0.33607668377536043,
+        "test_mse": 2.7852361883802033,
+        "train_samples": 204,
+        "test_samples": 52,
         "features": 25
       },
       "signal_model": {
         "success": true,
         "train_accuracy": 1.0,
-        "test_accuracy": 0.7647058823529411,
-        "train_samples": 202,
-        "test_samples": 51,
+        "test_accuracy": 0.7692307692307693,
+        "train_samples": 204,
+        "test_samples": 52,
         "features": 25,
         "class_distribution": {
           "-1": 23,
-          "0": 193,
+          "0": 196,
           "1": 37
         }
       }
@@ -95,22 +106,22 @@
     "FEMSAUBD.MX": {
       "price_model": {
         "success": true,
-        "train_mse": 5.863511719858724,
-        "test_mse": 38.197875828457725,
-        "train_samples": 202,
+        "train_mse": 5.495101315868551,
+        "test_mse": 38.27538514694903,
+        "train_samples": 204,
         "test_samples": 51,
         "features": 25
       },
       "signal_model": {
         "success": true,
         "train_accuracy": 1.0,
-        "test_accuracy": 0.8235294117647058,
-        "train_samples": 202,
+        "test_accuracy": 0.8431372549019608,
+        "train_samples": 204,
         "test_samples": 51,
         "features": 25,
         "class_distribution": {
           "-1": 12,
-          "0": 219,
+          "0": 221,
           "1": 22
         }
       }
@@ -118,22 +129,22 @@
     "GFINBURO.MX": {
       "price_model": {
         "success": true,
-        "train_mse": 0.5074170702216872,
-        "test_mse": 2.090437846889537,
-        "train_samples": 202,
+        "train_mse": 0.48793964424367203,
+        "test_mse": 1.6862075643297827,
+        "train_samples": 204,
         "test_samples": 51,
         "features": 25
       },
       "signal_model": {
         "success": true,
         "train_accuracy": 1.0,
-        "test_accuracy": 0.7058823529411765,
-        "train_samples": 202,
+        "test_accuracy": 0.7254901960784313,
+        "train_samples": 204,
         "test_samples": 51,
         "features": 25,
         "class_distribution": {
           "-1": 29,
-          "0": 190,
+          "0": 192,
           "1": 34
         }
       }
@@ -141,9 +152,9 @@
     "GMEXICOB.MX": {
       "price_model": {
         "success": true,
-        "train_mse": 31.885365399857378,
-        "test_mse": 178.51097117926528,
-        "train_samples": 202,
+        "train_mse": 30.75629584477964,
+        "test_mse": 137.76526924527104,
+        "train_samples": 204,
         "test_samples": 51,
         "features": 25
       },
@@ -151,12 +162,12 @@
         "success": true,
         "train_accuracy": 1.0,
         "test_accuracy": 0.7450980392156863,
-        "train_samples": 202,
+        "train_samples": 204,
         "test_samples": 51,
         "features": 25,
         "class_distribution": {
           "-1": 22,
-          "0": 188,
+          "0": 190,
           "1": 43
         }
       }
@@ -164,9 +175,9 @@
     "GRUMAB.MX": {
       "price_model": {
         "success": true,
-        "train_mse": 22.69617528766577,
-        "test_mse": 104.20297023415529,
-        "train_samples": 202,
+        "train_mse": 21.685059800237262,
+        "test_mse": 95.22008479103238,
+        "train_samples": 204,
         "test_samples": 51,
         "features": 25
       },
@@ -174,12 +185,12 @@
         "success": true,
         "train_accuracy": 1.0,
         "test_accuracy": 0.8823529411764706,
-        "train_samples": 202,
+        "train_samples": 204,
         "test_samples": 51,
         "features": 25,
         "class_distribution": {
           "-1": 14,
-          "0": 226,
+          "0": 228,
           "1": 13
         }
       }
@@ -187,9 +198,9 @@
     "KOFUBL.MX": {
       "price_model": {
         "success": true,
-        "train_mse": 5.812992683526502,
-        "test_mse": 36.4325422101072,
-        "train_samples": 202,
+        "train_mse": 6.286355648911631,
+        "test_mse": 42.76102126513863,
+        "train_samples": 204,
         "test_samples": 51,
         "features": 25
       },
@@ -197,35 +208,35 @@
         "success": true,
         "train_accuracy": 1.0,
         "test_accuracy": 0.8235294117647058,
-        "train_samples": 202,
+        "train_samples": 204,
         "test_samples": 51,
         "features": 25,
         "class_distribution": {
-          "-1": 15,
-          "0": 210,
-          "1": 28
+          "-1": 16,
+          "0": 212,
+          "1": 27
         }
       }
     },
     "LABB.MX": {
       "price_model": {
         "success": true,
-        "train_mse": 0.27124465610981624,
-        "test_mse": 3.0134987651554126,
-        "train_samples": 202,
+        "train_mse": 0.3124337081182158,
+        "test_mse": 1.100029199760906,
+        "train_samples": 204,
         "test_samples": 51,
         "features": 25
       },
       "signal_model": {
         "success": true,
         "train_accuracy": 1.0,
-        "test_accuracy": 0.7058823529411765,
-        "train_samples": 202,
+        "test_accuracy": 0.6666666666666666,
+        "train_samples": 204,
         "test_samples": 51,
         "features": 25,
         "class_distribution": {
           "-1": 39,
-          "0": 184,
+          "0": 186,
           "1": 30
         }
       }
@@ -243,45 +254,45 @@
     "PE&OLES.MX": {
       "price_model": {
         "success": true,
-        "train_mse": 1551.482759112348,
-        "test_mse": 7712.080558065254,
-        "train_samples": 202,
-        "test_samples": 51,
-        "features": 25
-      },
-      "signal_model": {
-        "success": true,
-        "train_accuracy": 0.995049504950495,
-        "test_accuracy": 0.43137254901960786,
-        "train_samples": 202,
-        "test_samples": 51,
-        "features": 25,
-        "class_distribution": {
-          "-1": 40,
-          "0": 137,
-          "1": 76
-        }
-      }
-    },
-    "TLEVISACPO.MX": {
-      "price_model": {
-        "success": true,
-        "train_mse": 0.13496182880870852,
-        "test_mse": 0.7654483502757123,
-        "train_samples": 202,
+        "train_mse": 1698.0637540218952,
+        "test_mse": 4741.237571653243,
+        "train_samples": 204,
         "test_samples": 51,
         "features": 25
       },
       "signal_model": {
         "success": true,
         "train_accuracy": 1.0,
-        "test_accuracy": 0.5294117647058824,
-        "train_samples": 202,
+        "test_accuracy": 0.45098039215686275,
+        "train_samples": 204,
+        "test_samples": 51,
+        "features": 25,
+        "class_distribution": {
+          "-1": 40,
+          "0": 138,
+          "1": 77
+        }
+      }
+    },
+    "TLEVISACPO.MX": {
+      "price_model": {
+        "success": true,
+        "train_mse": 0.13564054049302407,
+        "test_mse": 0.3997526852786421,
+        "train_samples": 204,
+        "test_samples": 51,
+        "features": 25
+      },
+      "signal_model": {
+        "success": true,
+        "train_accuracy": 1.0,
+        "test_accuracy": 0.47058823529411764,
+        "train_samples": 204,
         "test_samples": 51,
         "features": 25,
         "class_distribution": {
           "-1": 50,
-          "0": 147,
+          "0": 149,
           "1": 56
         }
       }
@@ -289,9 +300,9 @@
     "WALMEX.MX": {
       "price_model": {
         "success": true,
-        "train_mse": 0.5766051700233933,
-        "test_mse": 1.626720560206054,
-        "train_samples": 202,
+        "train_mse": 0.5332596322342779,
+        "test_mse": 1.6593628094377064,
+        "train_samples": 204,
         "test_samples": 51,
         "features": 25
       },
@@ -299,12 +310,12 @@
         "success": true,
         "train_accuracy": 1.0,
         "test_accuracy": 0.7843137254901961,
-        "train_samples": 202,
+        "train_samples": 204,
         "test_samples": 51,
         "features": 25,
         "class_distribution": {
           "-1": 26,
-          "0": 204,
+          "0": 206,
           "1": 23
         }
       }
@@ -312,22 +323,22 @@
     "GCARSOA1.MX": {
       "price_model": {
         "success": true,
-        "train_mse": 2.60082621404532,
-        "test_mse": 14.925144109066823,
-        "train_samples": 202,
+        "train_mse": 2.615012548391423,
+        "test_mse": 11.649588271291396,
+        "train_samples": 204,
         "test_samples": 51,
         "features": 25
       },
       "signal_model": {
         "success": true,
-        "train_accuracy": 1.0,
+        "train_accuracy": 0.9950980392156863,
         "test_accuracy": 0.5490196078431373,
-        "train_samples": 202,
+        "train_samples": 204,
         "test_samples": 51,
         "features": 25,
         "class_distribution": {
           "-1": 46,
-          "0": 156,
+          "0": 158,
           "1": 51
         }
       }
@@ -335,22 +346,22 @@
     "GENTERA.MX": {
       "price_model": {
         "success": true,
-        "train_mse": 1.9583591812166934,
-        "test_mse": 9.979556895312172,
-        "train_samples": 202,
+        "train_mse": 1.9394349701651288,
+        "test_mse": 11.167976719752689,
+        "train_samples": 203,
         "test_samples": 51,
         "features": 25
       },
       "signal_model": {
         "success": true,
         "train_accuracy": 1.0,
-        "test_accuracy": 0.6274509803921569,
-        "train_samples": 202,
+        "test_accuracy": 0.6470588235294118,
+        "train_samples": 203,
         "test_samples": 51,
         "features": 25,
         "class_distribution": {
           "-1": 39,
-          "0": 161,
+          "0": 162,
           "1": 53
         }
       }
@@ -358,22 +369,22 @@
     "CUERVO.MX": {
       "price_model": {
         "success": true,
-        "train_mse": 0.13240896871215355,
-        "test_mse": 0.5772072317151902,
-        "train_samples": 202,
+        "train_mse": 0.1193341211489942,
+        "test_mse": 0.591074745725115,
+        "train_samples": 203,
         "test_samples": 51,
         "features": 25
       },
       "signal_model": {
         "success": true,
-        "train_accuracy": 0.995049504950495,
+        "train_accuracy": 0.9950738916256158,
         "test_accuracy": 0.6862745098039216,
-        "train_samples": 202,
+        "train_samples": 203,
         "test_samples": 51,
         "features": 25,
         "class_distribution": {
           "-1": 46,
-          "0": 170,
+          "0": 171,
           "1": 37
         }
       }
@@ -381,22 +392,22 @@
     "BOLSAA.MX": {
       "price_model": {
         "success": true,
-        "train_mse": 0.5367262938332313,
-        "test_mse": 2.3017013001822244,
-        "train_samples": 202,
+        "train_mse": 0.5321063873131728,
+        "test_mse": 2.9230128158282196,
+        "train_samples": 203,
         "test_samples": 51,
         "features": 25
       },
       "signal_model": {
         "success": true,
         "train_accuracy": 1.0,
-        "test_accuracy": 0.7450980392156863,
-        "train_samples": 202,
+        "test_accuracy": 0.7254901960784313,
+        "train_samples": 203,
         "test_samples": 51,
         "features": 25,
         "class_distribution": {
           "-1": 28,
-          "0": 191,
+          "0": 192,
           "1": 34
         }
       }
@@ -404,22 +415,22 @@
     "ASURB.MX": {
       "price_model": {
         "success": true,
-        "train_mse": 42.168254501599094,
-        "test_mse": 121.5376830091436,
-        "train_samples": 202,
+        "train_mse": 30.31908856099268,
+        "test_mse": 97.92449681768733,
+        "train_samples": 203,
         "test_samples": 51,
         "features": 25
       },
       "signal_model": {
         "success": true,
-        "train_accuracy": 0.995049504950495,
-        "test_accuracy": 0.8431372549019608,
-        "train_samples": 202,
+        "train_accuracy": 1.0,
+        "test_accuracy": 0.8235294117647058,
+        "train_samples": 203,
         "test_samples": 51,
         "features": 25,
         "class_distribution": {
           "-1": 19,
-          "0": 210,
+          "0": 211,
           "1": 24
         }
       }
@@ -427,9 +438,9 @@
     "OMAB.MX": {
       "price_model": {
         "success": true,
-        "train_mse": 35.692650682061824,
-        "test_mse": 162.91121990278924,
-        "train_samples": 202,
+        "train_mse": 33.684534902293656,
+        "test_mse": 115.51929873125586,
+        "train_samples": 203,
         "test_samples": 51,
         "features": 25
       },
@@ -437,12 +448,12 @@
         "success": true,
         "train_accuracy": 1.0,
         "test_accuracy": 0.7450980392156863,
-        "train_samples": 202,
+        "train_samples": 203,
         "test_samples": 51,
         "features": 25,
         "class_distribution": {
           "-1": 26,
-          "0": 195,
+          "0": 196,
           "1": 32
         }
       }
@@ -450,22 +461,22 @@
     "GAPB.MX": {
       "price_model": {
         "success": true,
-        "train_mse": 60.469773074522685,
-        "test_mse": 283.68058004876974,
-        "train_samples": 202,
+        "train_mse": 63.436787956946134,
+        "test_mse": 280.88092668202336,
+        "train_samples": 203,
         "test_samples": 51,
         "features": 25
       },
       "signal_model": {
         "success": true,
         "train_accuracy": 1.0,
-        "test_accuracy": 0.7450980392156863,
-        "train_samples": 202,
+        "test_accuracy": 0.7058823529411765,
+        "train_samples": 203,
         "test_samples": 51,
         "features": 25,
         "class_distribution": {
           "-1": 23,
-          "0": 195,
+          "0": 196,
           "1": 35
         }
       }
@@ -473,22 +484,22 @@
     "SAN.MC": {
       "price_model": {
         "success": true,
-        "train_mse": 0.06710743730369438,
-        "test_mse": 0.24050099922784116,
-        "train_samples": 205,
+        "train_mse": 0.07236300508187829,
+        "test_mse": 0.22165516914295344,
+        "train_samples": 206,
         "test_samples": 52,
         "features": 25
       },
       "signal_model": {
         "success": true,
         "train_accuracy": 1.0,
-        "test_accuracy": 0.7307692307692307,
-        "train_samples": 205,
+        "test_accuracy": 0.7115384615384616,
+        "train_samples": 206,
         "test_samples": 52,
         "features": 25,
         "class_distribution": {
           "-1": 24,
-          "0": 193,
+          "0": 194,
           "1": 40
         }
       }
@@ -496,21 +507,21 @@
     "BBVA.MC": {
       "price_model": {
         "success": true,
-        "train_mse": 0.23810611999791212,
-        "test_mse": 1.248634226462871,
-        "train_samples": 205,
+        "train_mse": 0.23881944443892583,
+        "test_mse": 0.9661406939252962,
+        "train_samples": 206,
         "test_samples": 52,
         "features": 25
       },
       "signal_model": {
         "success": true,
-        "train_accuracy": 0.9951219512195122,
-        "test_accuracy": 0.7692307692307693,
-        "train_samples": 205,
+        "train_accuracy": 0.9951456310679612,
+        "test_accuracy": 0.7884615384615384,
+        "train_samples": 206,
         "test_samples": 52,
         "features": 25,
         "class_distribution": {
-          "-1": 20,
+          "-1": 21,
           "0": 203,
           "1": 34
         }
@@ -519,22 +530,22 @@
     "ITX.MC": {
       "price_model": {
         "success": true,
-        "train_mse": 0.602773852292835,
-        "test_mse": 1.5553640028594535,
-        "train_samples": 205,
+        "train_mse": 0.634851622273428,
+        "test_mse": 2.9949262699737877,
+        "train_samples": 206,
         "test_samples": 52,
         "features": 25
       },
       "signal_model": {
         "success": true,
-        "train_accuracy": 0.9951219512195122,
+        "train_accuracy": 0.9951456310679612,
         "test_accuracy": 0.8653846153846154,
-        "train_samples": 205,
+        "train_samples": 206,
         "test_samples": 52,
         "features": 25,
         "class_distribution": {
           "-1": 17,
-          "0": 222,
+          "0": 223,
           "1": 18
         }
       }
@@ -542,9 +553,9 @@
     "IBE.MC": {
       "price_model": {
         "success": true,
-        "train_mse": 0.09939121378423176,
-        "test_mse": 0.5704122722937668,
-        "train_samples": 205,
+        "train_mse": 0.10094279774069093,
+        "test_mse": 0.40632966058451775,
+        "train_samples": 206,
         "test_samples": 52,
         "features": 25
       },
@@ -552,12 +563,12 @@
         "success": true,
         "train_accuracy": 1.0,
         "test_accuracy": 0.9423076923076923,
-        "train_samples": 205,
+        "train_samples": 206,
         "test_samples": 52,
         "features": 25,
         "class_distribution": {
           "-1": 6,
-          "0": 243,
+          "0": 244,
           "1": 8
         }
       }
@@ -565,22 +576,22 @@
     "REP.MC": {
       "price_model": {
         "success": true,
-        "train_mse": 0.2293759799811658,
-        "test_mse": 0.7838993389003307,
-        "train_samples": 205,
+        "train_mse": 0.19919929495157304,
+        "test_mse": 0.5770308269443574,
+        "train_samples": 206,
         "test_samples": 52,
         "features": 25
       },
       "signal_model": {
         "success": true,
         "train_accuracy": 1.0,
-        "test_accuracy": 0.8269230769230769,
-        "train_samples": 205,
+        "test_accuracy": 0.8461538461538461,
+        "train_samples": 206,
         "test_samples": 52,
         "features": 25,
         "class_distribution": {
           "-1": 20,
-          "0": 219,
+          "0": 220,
           "1": 18
         }
       }
@@ -588,9 +599,9 @@
     "TEF.MC": {
       "price_model": {
         "success": true,
-        "train_mse": 0.0034196656344150536,
-        "test_mse": 0.01997937886988954,
-        "train_samples": 205,
+        "train_mse": 0.0036608564412732884,
+        "test_mse": 0.012848927992468563,
+        "train_samples": 206,
         "test_samples": 52,
         "features": 25
       },
@@ -598,12 +609,12 @@
         "success": true,
         "train_accuracy": 1.0,
         "test_accuracy": 0.9038461538461539,
-        "train_samples": 205,
+        "train_samples": 206,
         "test_samples": 52,
         "features": 25,
         "class_distribution": {
           "-1": 14,
-          "0": 234,
+          "0": 235,
           "1": 9
         }
       }
@@ -611,21 +622,21 @@
     "ACS.MC": {
       "price_model": {
         "success": true,
-        "train_mse": 2.9569059842356173,
-        "test_mse": 14.222505149666159,
-        "train_samples": 205,
+        "train_mse": 3.1001981847842193,
+        "test_mse": 12.563907004904431,
+        "train_samples": 206,
         "test_samples": 52,
         "features": 25
       },
       "signal_model": {
         "success": true,
-        "train_accuracy": 0.9951219512195122,
-        "test_accuracy": 0.8653846153846154,
-        "train_samples": 205,
+        "train_accuracy": 0.9951456310679612,
+        "test_accuracy": 0.8076923076923077,
+        "train_samples": 206,
         "test_samples": 52,
         "features": 25,
         "class_distribution": {
-          "-1": 15,
+          "-1": 16,
           "0": 212,
           "1": 30
         }
@@ -644,9 +655,9 @@
     "FER.MC": {
       "price_model": {
         "success": true,
-        "train_mse": 2.1062396531883674,
-        "test_mse": 9.561835354118175,
-        "train_samples": 204,
+        "train_mse": 2.1777427353900976,
+        "test_mse": 9.321546072644178,
+        "train_samples": 205,
         "test_samples": 52,
         "features": 25
       },
@@ -654,31 +665,44 @@
         "success": true,
         "train_accuracy": 1.0,
         "test_accuracy": 0.9230769230769231,
-        "train_samples": 204,
+        "train_samples": 205,
         "test_samples": 52,
         "features": 25,
         "class_distribution": {
           "-1": 12,
-          "0": 232,
+          "0": 233,
           "1": 12
         }
       }
     },
     "GRF.MC": {
       "price_model": {
-        "success": false,
-        "error": "No hay datos suficientes"
+        "success": true,
+        "train_mse": 0.0817691600070775,
+        "test_mse": 0.5490848747371907,
+        "train_samples": 205,
+        "test_samples": 52,
+        "features": 25
       },
       "signal_model": {
-        "success": false,
-        "error": "No hay datos suficientes"
+        "success": true,
+        "train_accuracy": 1.0,
+        "test_accuracy": 0.6923076923076923,
+        "train_samples": 205,
+        "test_samples": 52,
+        "features": 25,
+        "class_distribution": {
+          "-1": 36,
+          "0": 182,
+          "1": 39
+        }
       }
     },
     "CLNX.MC": {
       "price_model": {
         "success": true,
-        "train_mse": 0.6438701380680008,
-        "test_mse": 2.4000998599244387,
+        "train_mse": 0.6438701380680009,
+        "test_mse": 2.400099859924439,
         "train_samples": 204,
         "test_samples": 52,
         "features": 25
@@ -700,9 +724,9 @@
     "MEL.MC": {
       "price_model": {
         "success": true,
-        "train_mse": 0.012530647855015007,
-        "test_mse": 0.034906992953942055,
-        "train_samples": 204,
+        "train_mse": 0.010627560543255886,
+        "test_mse": 0.04185061476298749,
+        "train_samples": 205,
         "test_samples": 52,
         "features": 25
       },
@@ -710,12 +734,12 @@
         "success": true,
         "train_accuracy": 1.0,
         "test_accuracy": 0.8461538461538461,
-        "train_samples": 204,
+        "train_samples": 205,
         "test_samples": 52,
         "features": 25,
         "class_distribution": {
           "-1": 21,
-          "0": 215,
+          "0": 216,
           "1": 20
         }
       }
@@ -723,22 +747,22 @@
     "MAP.MC": {
       "price_model": {
         "success": true,
-        "train_mse": 0.014974065981530319,
-        "test_mse": 0.07587747312994948,
-        "train_samples": 204,
+        "train_mse": 0.012777766307675435,
+        "test_mse": 0.056884318807959605,
+        "train_samples": 205,
         "test_samples": 52,
         "features": 25
       },
       "signal_model": {
         "success": true,
         "train_accuracy": 1.0,
-        "test_accuracy": 0.8461538461538461,
-        "train_samples": 204,
+        "test_accuracy": 0.8653846153846154,
+        "train_samples": 205,
         "test_samples": 52,
         "features": 25,
         "class_distribution": {
           "-1": 15,
-          "0": 222,
+          "0": 223,
           "1": 19
         }
       }
@@ -746,9 +770,9 @@
     "SAB.MC": {
       "price_model": {
         "success": true,
-        "train_mse": 0.00842379814568219,
-        "test_mse": 0.03233654697503332,
-        "train_samples": 204,
+        "train_mse": 0.009235939684060964,
+        "test_mse": 0.03862877149420703,
+        "train_samples": 205,
         "test_samples": 52,
         "features": 25
       },
@@ -756,11 +780,11 @@
         "success": true,
         "train_accuracy": 1.0,
         "test_accuracy": 0.7692307692307693,
-        "train_samples": 204,
+        "train_samples": 205,
         "test_samples": 52,
         "features": 25,
         "class_distribution": {
-          "-1": 25,
+          "-1": 26,
           "0": 200,
           "1": 31
         }
@@ -769,22 +793,22 @@
     "CABK.MC": {
       "price_model": {
         "success": true,
-        "train_mse": 0.08641401541358552,
-        "test_mse": 0.33902311180981254,
-        "train_samples": 204,
+        "train_mse": 0.0838248732362455,
+        "test_mse": 0.508824884344216,
+        "train_samples": 205,
         "test_samples": 52,
         "features": 25
       },
       "signal_model": {
         "success": true,
-        "train_accuracy": 1.0,
+        "train_accuracy": 0.9951219512195122,
         "test_accuracy": 0.8076923076923077,
-        "train_samples": 204,
+        "train_samples": 205,
         "test_samples": 52,
         "features": 25,
         "class_distribution": {
           "-1": 18,
-          "0": 209,
+          "0": 210,
           "1": 29
         }
       }
@@ -792,9 +816,9 @@
     "BKT.MC": {
       "price_model": {
         "success": true,
-        "train_mse": 0.1255676609308444,
-        "test_mse": 0.5482423683170018,
-        "train_samples": 204,
+        "train_mse": 0.148347330625445,
+        "test_mse": 0.6084751209925309,
+        "train_samples": 205,
         "test_samples": 52,
         "features": 25
       },
@@ -802,12 +826,12 @@
         "success": true,
         "train_accuracy": 1.0,
         "test_accuracy": 0.8653846153846154,
-        "train_samples": 204,
+        "train_samples": 205,
         "test_samples": 52,
         "features": 25,
         "class_distribution": {
           "-1": 14,
-          "0": 217,
+          "0": 218,
           "1": 25
         }
       }
@@ -815,22 +839,22 @@
     "ENG.MC": {
       "price_model": {
         "success": true,
-        "train_mse": 0.023881640357990418,
-        "test_mse": 0.11966232375307942,
-        "train_samples": 204,
+        "train_mse": 0.015921510872536647,
+        "test_mse": 0.05521676783698888,
+        "train_samples": 205,
         "test_samples": 52,
         "features": 25
       },
       "signal_model": {
         "success": true,
         "train_accuracy": 1.0,
-        "test_accuracy": 0.9230769230769231,
-        "train_samples": 204,
+        "test_accuracy": 0.9423076923076923,
+        "train_samples": 205,
         "test_samples": 52,
         "features": 25,
         "class_distribution": {
           "-1": 10,
-          "0": 239,
+          "0": 240,
           "1": 7
         }
       }
@@ -838,9 +862,9 @@
     "CIE.MC": {
       "price_model": {
         "success": true,
-        "train_mse": 0.5096027578981129,
-        "test_mse": 1.7546264268281218,
-        "train_samples": 204,
+        "train_mse": 0.49496782702509606,
+        "test_mse": 1.9726580335053254,
+        "train_samples": 205,
         "test_samples": 52,
         "features": 25
       },
@@ -848,12 +872,12 @@
         "success": true,
         "train_accuracy": 1.0,
         "test_accuracy": 0.9038461538461539,
-        "train_samples": 204,
+        "train_samples": 205,
         "test_samples": 52,
         "features": 25,
         "class_distribution": {
           "-1": 11,
-          "0": 232,
+          "0": 233,
           "1": 13
         }
       }
@@ -861,9 +885,9 @@
     "COL.MC": {
       "price_model": {
         "success": true,
-        "train_mse": 0.005087421672601813,
-        "test_mse": 0.014931022377844714,
-        "train_samples": 204,
+        "train_mse": 0.004992447300313468,
+        "test_mse": 0.010709650155222464,
+        "train_samples": 205,
         "test_samples": 52,
         "features": 25
       },
@@ -871,12 +895,12 @@
         "success": true,
         "train_accuracy": 1.0,
         "test_accuracy": 0.9230769230769231,
-        "train_samples": 204,
+        "train_samples": 205,
         "test_samples": 52,
         "features": 25,
         "class_distribution": {
           "-1": 10,
-          "0": 237,
+          "0": 238,
           "1": 9
         }
       }
@@ -884,21 +908,21 @@
     "ALM.MC": {
       "price_model": {
         "success": true,
-        "train_mse": 0.07682704401112914,
-        "test_mse": 0.21877671671376075,
-        "train_samples": 204,
+        "train_mse": 0.0714255849344527,
+        "test_mse": 0.35498690245382253,
+        "train_samples": 205,
         "test_samples": 52,
         "features": 25
       },
       "signal_model": {
         "success": true,
-        "train_accuracy": 0.9950980392156863,
-        "test_accuracy": 0.8076923076923077,
-        "train_samples": 204,
+        "train_accuracy": 0.9951219512195122,
+        "test_accuracy": 0.8269230769230769,
+        "train_samples": 205,
         "test_samples": 52,
         "features": 25,
         "class_distribution": {
-          "-1": 20,
+          "-1": 21,
           "0": 212,
           "1": 24
         }
@@ -907,22 +931,22 @@
     "ANA.MC": {
       "price_model": {
         "success": true,
-        "train_mse": 39.06788047530378,
-        "test_mse": 186.85069135363386,
-        "train_samples": 204,
+        "train_mse": 42.05072139264713,
+        "test_mse": 180.61482626178895,
+        "train_samples": 205,
         "test_samples": 52,
         "features": 25
       },
       "signal_model": {
         "success": true,
         "train_accuracy": 1.0,
-        "test_accuracy": 0.7884615384615384,
-        "train_samples": 204,
+        "test_accuracy": 0.8076923076923077,
+        "train_samples": 205,
         "test_samples": 52,
         "features": 25,
         "class_distribution": {
           "-1": 16,
-          "0": 207,
+          "0": 208,
           "1": 33
         }
       }
@@ -930,21 +954,21 @@
     "SOL.MC": {
       "price_model": {
         "success": true,
-        "train_mse": 0.013700580230946129,
-        "test_mse": 1.68863500205327,
-        "train_samples": 204,
+        "train_mse": 0.07458177501189504,
+        "test_mse": 0.819410673135679,
+        "train_samples": 205,
         "test_samples": 52,
         "features": 25
       },
       "signal_model": {
         "success": true,
-        "train_accuracy": 0.9901960784313726,
+        "train_accuracy": 0.9853658536585366,
         "test_accuracy": 0.9423076923076923,
-        "train_samples": 204,
+        "train_samples": 205,
         "test_samples": 52,
         "features": 25,
         "class_distribution": {
-          "-1": 12,
+          "-1": 13,
           "0": 232,
           "1": 12
         }
@@ -953,22 +977,22 @@
     "PHM.MC": {
       "price_model": {
         "success": true,
-        "train_mse": 1.888451213941338,
-        "test_mse": 5.894464597428438,
-        "train_samples": 204,
+        "train_mse": 1.795514539951263,
+        "test_mse": 10.849248454702275,
+        "train_samples": 205,
         "test_samples": 52,
         "features": 25
       },
       "signal_model": {
         "success": true,
         "train_accuracy": 1.0,
-        "test_accuracy": 0.5769230769230769,
-        "train_samples": 204,
+        "test_accuracy": 0.5961538461538461,
+        "train_samples": 205,
         "test_samples": 52,
         "features": 25,
         "class_distribution": {
           "-1": 42,
-          "0": 167,
+          "0": 168,
           "1": 47
         }
       }
@@ -976,22 +1000,22 @@
     "RED.MC": {
       "price_model": {
         "success": true,
-        "train_mse": 0.07380168489233209,
-        "test_mse": 0.26299418047704787,
-        "train_samples": 204,
+        "train_mse": 0.07937250412798358,
+        "test_mse": 0.2603220605712155,
+        "train_samples": 205,
         "test_samples": 52,
         "features": 25
       },
       "signal_model": {
         "success": true,
-        "train_accuracy": 0.9950980392156863,
+        "train_accuracy": 1.0,
         "test_accuracy": 0.9230769230769231,
-        "train_samples": 204,
+        "train_samples": 205,
         "test_samples": 52,
         "features": 25,
         "class_distribution": {
           "-1": 11,
-          "0": 237,
+          "0": 238,
           "1": 8
         }
       }
@@ -999,22 +1023,22 @@
     "AMS.MC": {
       "price_model": {
         "success": true,
-        "train_mse": 0.8698889640527315,
-        "test_mse": 5.120719640788183,
-        "train_samples": 204,
+        "train_mse": 0.9514944375519477,
+        "test_mse": 3.9431957228552483,
+        "train_samples": 205,
         "test_samples": 52,
         "features": 25
       },
       "signal_model": {
         "success": true,
         "train_accuracy": 1.0,
-        "test_accuracy": 0.8653846153846154,
-        "train_samples": 204,
+        "test_accuracy": 0.8461538461538461,
+        "train_samples": 205,
         "test_samples": 52,
         "features": 25,
         "class_distribution": {
           "-1": 16,
-          "0": 218,
+          "0": 219,
           "1": 22
         }
       }
@@ -1042,22 +1066,22 @@
     "VIS.MC": {
       "price_model": {
         "success": true,
-        "train_mse": 0.7324662326299773,
-        "test_mse": 3.259778932276496,
-        "train_samples": 204,
+        "train_mse": 0.646879721779,
+        "test_mse": 4.377324968364943,
+        "train_samples": 205,
         "test_samples": 52,
         "features": 25
       },
       "signal_model": {
         "success": true,
-        "train_accuracy": 0.9950980392156863,
+        "train_accuracy": 0.9951219512195122,
         "test_accuracy": 0.9615384615384616,
-        "train_samples": 204,
+        "train_samples": 205,
         "test_samples": 52,
         "features": 25,
         "class_distribution": {
           "-1": 3,
-          "0": 248,
+          "0": 249,
           "1": 5
         }
       }
@@ -1075,22 +1099,22 @@
     "TRE.MC": {
       "price_model": {
         "success": true,
-        "train_mse": 1.2490043228775634,
-        "test_mse": 6.7478661641255195,
-        "train_samples": 204,
+        "train_mse": 1.365289226590718,
+        "test_mse": 7.025872230296283,
+        "train_samples": 205,
         "test_samples": 52,
         "features": 25
       },
       "signal_model": {
         "success": true,
-        "train_accuracy": 1.0,
-        "test_accuracy": 0.7115384615384616,
-        "train_samples": 204,
+        "train_accuracy": 0.9951219512195122,
+        "test_accuracy": 0.7307692307692307,
+        "train_samples": 205,
         "test_samples": 52,
         "features": 25,
         "class_distribution": {
           "-1": 27,
-          "0": 183,
+          "0": 184,
           "1": 46
         }
       }

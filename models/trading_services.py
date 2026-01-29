@@ -23,9 +23,9 @@ class AlertasService:
         
         # Extraer solo los símbolos de la lista de tuplas
         todos_los_simbolos = [accion[0] for accion in ACCIONES_IPC_IBEX]
-        
         conn = self.get_db_connection()
         cursor = conn.cursor()
+        
         
         for simbolo in todos_los_simbolos:
             try:
@@ -54,6 +54,8 @@ class AlertasService:
                         simbolo, nombre, pais, rsi, close, sma20, sma50, bb_upper, bb_lower, bb_medio
                     )
                     alertas.extend(alertas_simbolo)
+                else:
+                    print(f"No hay datos técnicos para {simbolo}")
                         
             except Exception as e:
                 print(f"Error procesando alertas para {simbolo}: {e}")
@@ -68,6 +70,7 @@ class AlertasService:
         
         # Solo procesar si tenemos datos válidos
         if not all(x is not None for x in [rsi, close, sma20, sma50, bb_upper, bb_lower]):
+            print(f"Datos incompletos para {simbolo}, saltando alertas. falta alguno de: RSI({rsi}), Close({close}), SMA20({sma20}), SMA50({sma50}), BB_Upper({bb_upper}), BB_Lower({bb_lower})")
             return alertas
         
         # Alertas RSI
@@ -146,6 +149,10 @@ class AlertasService:
                     'fecha': datetime.datetime.now().isoformat()
                 })
         
+
+        #if (alertas == []):
+        #    print(f"No se generaron alertas para {simbolo}. Datos: RSI({rsi}), Close({close}), SMA20({sma20}), SMA50({sma50}), BB_Upper({bb_upper}), BB_Lower({bb_lower})")
+
         return alertas
     
     def get_estadisticas_bd(self):
@@ -197,6 +204,110 @@ class RecomendacionesService:
             
         except Exception as e:
             print(f"Error obteniendo recomendaciones: {e}")
+            return []
+        finally:
+            conn.close()
+
+class AccionesService:
+    """Servicio para manejo del listado de acciones con clasificaciones"""
+    
+    def __init__(self, database_path):
+        self.database_path = database_path
+        self.db = TradingDatabase(database_path)
+    
+    def get_db_connection(self):
+        """Obtiene conexión a la base de datos"""
+        return sqlite3.connect(self.database_path)
+    
+    def clasificar_rsi(self, rsi):
+        """Clasifica el RSI en categorías"""
+        if rsi is None:
+            return 'sin_datos'
+        
+        if rsi >= 70:
+            return 'sobreventa'  # Señal de venta
+        elif rsi >= 60:
+            return 'venta'
+        elif rsi >= 40:
+            return 'neutral'
+        elif rsi >= 30:
+            return 'compra'
+        else:
+            return 'sobrecompra'  # Señal de compra fuerte
+    
+    def determinar_tendencia(self, close, sma20, sma50):
+        """Determina la tendencia basada en medias móviles"""
+        if close is None or sma20 is None or sma50 is None:
+            return 'neutral'
+        
+        # Tendencia alcista: precio > SMA20 > SMA50
+        if close > sma20 and sma20 > sma50:
+            return 'alcista'
+        # Tendencia bajista: precio < SMA20 < SMA50  
+        elif close < sma20 and sma20 < sma50:
+            return 'bajista'
+        else:
+            return 'neutral'
+    
+    def get_todas_acciones_clasificadas(self):
+        """Obtiene todas las acciones con datos y sus clasificaciones"""
+        acciones = []
+        
+        # Extraer símbolos de la lista
+        todos_los_simbolos = [accion[0] for accion in ACCIONES_IPC_IBEX]
+        conn = self.get_db_connection()
+        cursor = conn.cursor()
+        
+        try:
+            for simbolo in todos_los_simbolos:
+                # Obtener datos técnicos más recientes
+                cursor.execute("""
+                    SELECT ti.rsi, pd.close, ti.sma20, ti.sma50, ti.bollinger_upper, ti.bollinger_lower,
+                           ti.date, pd.volume
+                    FROM technical_indicators ti
+                    LEFT JOIN price_data pd ON ti.ticker = pd.ticker AND ti.date = pd.date
+                    WHERE ti.ticker = ? 
+                    ORDER BY ti.date DESC 
+                    LIMIT 1
+                """, (simbolo,))
+                
+                resultado = cursor.fetchone()
+                if resultado:
+                    rsi, close, sma20, sma50, bb_upper, bb_lower, fecha, volume = resultado
+                    
+                    # Obtener metadatos del símbolo
+                    cursor.execute("SELECT name, country FROM stocks_metadata WHERE ticker = ?", (simbolo,))
+                    metadata = cursor.fetchone()
+                    nombre, pais = metadata if metadata else (simbolo, 'Desconocido')
+                    
+                    # Clasificar RSI y determinar tendencia
+                    clasificacion_rsi = self.clasificar_rsi(rsi)
+                    tendencia = self.determinar_tendencia(close, sma20, sma50)
+                    
+                    # Solo incluir si hay datos válidos (al menos precio)
+                    if close is not None:
+                        acciones.append({
+                            'ticker': simbolo,
+                            'nombre': nombre,
+                            'pais': pais,
+                            'precio': round(float(close), 4),
+                            'fecha': fecha,
+                            'rsi': round(float(rsi), 2) if rsi is not None else None,
+                            'clasificacion_rsi': clasificacion_rsi,
+                            'tendencia': tendencia,
+                            'sma20': round(float(sma20), 4) if sma20 is not None else None,
+                            'sma50': round(float(sma50), 4) if sma50 is not None else None,
+                            'volume': int(volume) if volume is not None else 0,
+                            'bollinger_upper': round(float(bb_upper), 4) if bb_upper is not None else None,
+                            'bollinger_lower': round(float(bb_lower), 4) if bb_lower is not None else None
+                        })
+            
+            # Ordenar por país y luego por ticker
+            acciones.sort(key=lambda x: (x['pais'], x['ticker']))
+            return acciones
+            
+        except Exception as e:
+            print(f"Error obteniendo acciones clasificadas: {e}")
             return []
         finally:
             conn.close()

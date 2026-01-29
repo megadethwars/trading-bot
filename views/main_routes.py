@@ -2,7 +2,7 @@
 Rutas principales del dashboard
 """
 from flask import Blueprint, render_template, jsonify, request
-from models.trading_services import AlertasService, RecomendacionesService
+from models.trading_services import AlertasService, RecomendacionesService, AccionesService
 from config.settings import config
 from database import TradingDatabase
 from acciones import ACCIONES_IPC_IBEX
@@ -12,6 +12,7 @@ main_bp = Blueprint('main', __name__)
 # Inicializar servicios
 alertas_service = AlertasService(config.DATABASE_PATH)
 recomendaciones_service = RecomendacionesService(config.DATABASE_PATH)
+acciones_service = AccionesService(config.DATABASE_PATH)
 
 @main_bp.route('/')
 def dashboard():
@@ -153,5 +154,58 @@ def api_recomendaciones():
             'status': 'error',
             'message': str(e),
             'recomendaciones': [],
+            'total': 0
+        }), 500
+
+@main_bp.route('/api/acciones')
+def api_acciones():
+    """API para obtener todas las acciones con clasificaciones de RSI y tendencia"""
+    try:
+        # Parámetros opcionales para filtrar
+        pais = request.args.get('pais', None)
+        clasificacion_rsi = request.args.get('rsi', None)
+        tendencia = request.args.get('tendencia', None)
+        
+        acciones = acciones_service.get_todas_acciones_clasificadas()
+        
+        # Aplicar filtros si se proporcionan
+        if pais:
+            acciones = [acc for acc in acciones if acc['pais'].lower() == pais.lower()]
+        
+        if clasificacion_rsi:
+            acciones = [acc for acc in acciones if acc['clasificacion_rsi'] == clasificacion_rsi]
+            
+        if tendencia:
+            acciones = [acc for acc in acciones if acc['tendencia'] == tendencia]
+        
+        # Crear resumen estadístico
+        total_acciones = len(acciones)
+        resumen_rsi = {}
+        resumen_tendencia = {}
+        
+        for acc in acciones:
+            # Contar clasificaciones RSI
+            rsi_cat = acc['clasificacion_rsi']
+            resumen_rsi[rsi_cat] = resumen_rsi.get(rsi_cat, 0) + 1
+            
+            # Contar tendencias
+            tend = acc['tendencia']
+            resumen_tendencia[tend] = resumen_tendencia.get(tend, 0) + 1
+        
+        return jsonify({
+            'status': 'success',
+            'acciones': acciones,
+            'total': total_acciones,
+            'resumen': {
+                'clasificacion_rsi': resumen_rsi,
+                'tendencia': resumen_tendencia,
+                'por_pais': len(set(acc['pais'] for acc in acciones))
+            }
+        })
+    except Exception as e:
+        return jsonify({
+            'status': 'error',
+            'message': str(e),
+            'acciones': [],
             'total': 0
         }), 500
