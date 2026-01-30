@@ -16,7 +16,7 @@ Fecha: Enero 2026
 import argparse
 import sys
 from database import TradingDatabase
-from processor import Accion, main as processor_main
+from processorDirect import AccionDirect, main as processor_main
 from acciones import ACCIONES_IPC_IBEX
 
 def show_banner():
@@ -51,7 +51,7 @@ def analyze_single_stock(ticker: str):
     print(f"\n🔍 Analizando: {ticker} - {name} ({country})")
     print("-" * 50)
     
-    accion = Accion(ticker, name, country, db)
+    accion = AccionDirect(ticker, name, country, db)
     accion.descargar_datos(periodo='3mo', intervalo='1d')
     
     if accion.datos is None or accion.datos.empty:

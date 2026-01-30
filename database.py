@@ -238,6 +238,23 @@ class TradingDatabase:
         df.set_index('date', inplace=True)
         df.sort_index(inplace=True)
         
+        # Renombrar columnas para compatibilidad con processorDirect.py
+        column_mapping = {
+            'open': 'Open',
+            'high': 'High', 
+            'low': 'Low',
+            'close': 'Close',
+            'volume': 'Volume',
+            'adj_close': 'Adj Close',
+            'sma20': 'SMA20',
+            'sma50': 'SMA50', 
+            'rsi': 'RSI',
+            'bollinger_upper': 'Bollinger_Upper',
+            'bollinger_lower': 'Bollinger_Lower'
+        }
+        
+        df = df.rename(columns=column_mapping)
+        
         return df
     
     def data_needs_update(self, ticker: str, max_age_hours: int = 24) -> bool:
